@@ -287,7 +287,7 @@ const GROUPS = {
   BAS:{n:"Bas",c:"#98989f"}, EG:{n:"Egna övningar",c:"#ff9f0a"}
 };
 const CHIPS = [["Alla",null],["FP",["FP"]],["SK",["SK"]],["HA",["HA"]],["FS",["FS"]],["OF",["OF"]],["LK",["LK"]],["Målvakt",["RE","PO","ST","UK","SF"]],["Bas",["BAS"]],["Egna",["EG"]]];
-const APP_VERSION = '2.1';
+const APP_VERSION = '2.2';
 const KEY = "handbollssviten.practiceplanner.v1", OLDKEY = "handbollssviten.passplaneraren.v1";
 const PPM = 8, SNAP = 5;
 const $ = s => document.querySelector(s);
@@ -980,7 +980,8 @@ renderChips(); show();
     ['teambuilder', 'TEAM', 'BUILDER', 'https://trenchrox.github.io/teambuilder-handboll/'],
     ['playbook', 'PLAY', 'BOOK', 'https://trenchrox.github.io/playbook-handboll/playbook.html'],
     ['practiceplanner', 'PRACTICE', 'PLANNER', 'https://trenchrox.github.io/practiceplanner/practiceplanner.html'],
-    ['matchanalys', 'MATCH', 'ANALYS', '']   // ej klar: ingen länk, som på startsidan
+    ['matchanalys', 'MATCH', 'ANALYS', ''],   // ej klar: ingen länk, som på startsidan
+    ['videoanalys', 'VIDEO', 'ANALYS', '']    // ej klar: ingen länk (blir https://trenchrox.github.io/videoanalys/)
   ];
   var DENNA = document.currentScript.getAttribute('data-app');
   try { if (new URLSearchParams(location.search).get('embed') === '1' && window.parent !== window) return; } catch (e) {}
