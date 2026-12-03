@@ -112,7 +112,7 @@ När det är beslutat ska PracticePlanner:
 - knyta sin data till `lagId` så att import till fel lag stoppas,
 - fungera fristående när profilen saknas.
 
-Inget av detta är byggt. Läs inte och skriv inte `svit_session` förrän det är beslutat. Öppen fråga: på iPad kan en app på hemskärmen ha egen lagring, så profilen från startsidan syns kanske inte i en installerad app. Det måste provas på en riktig iPad.
+Inget av detta är byggt, med ett undantag: Svitbandet (se längst ner) läser `svit_session` bara för att visa klubbens namn och logga. Skriv aldrig till `svit_session`, och använd den inte till något annat förrän det är beslutat. Öppen fråga: på iPad kan en app på hemskärmen ha egen lagring, så profilen från startsidan syns kanske inte i en installerad app. Det måste provas på en riktig iPad.
 
 ## Servering
 
@@ -134,3 +134,7 @@ Inget av detta är byggt. Läs inte och skriv inte `svit_session` förrän det �
 - Läs bara de delar av filen som behövs. De första raderna med `@font-face` är enorma base64-rader, så använd `grep -n` och undvik att skriva ut hela rader.
 - Verifiera ändringar genom att öppna filen i en webbläsare (Playwright med Chromium). Testa både tomt tillstånd (ny säsong) och med data, i mörkt och ljust tema, samt stående (820 px) och liggande (1180 px) format.
 - Commit-meddelanden på svenska.
+
+## Svitbandet (infört 2026-12-03)
+
+Överst i appen ligger ett 44 px högt band med **Hem**, namnen på de andra apparna (länkar, den aktiva markerad) och klubbens namn och logga från `svit_session` (bara visning, appen skriver aldrig dit). Det är ett eget `<script data-app="practiceplanner">` längst ner i filen som bygger bandet och sin egen CSS. **Koden är identisk i alla appar**: ändra den inte här för sig, utan i `svitband.js` i `trenchrox/handbollssviten` och kopiera till alla. Hem-knappen i sidomenyn är borttagen. Bandet döljs vid utskrift. Lagval i bandet finns inte än.
