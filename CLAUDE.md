@@ -95,9 +95,11 @@ Nya fält läggs till som valfria med standardvärde (som `S.theme`) i stället 
 
 ## Versionering
 
-- Versionen står i en enda konstant: `const APP_VERSION = '1.6'` överst i scriptet. Den visas i sidomenyn (`#appVersion`). Ändra den inte på något annat ställe.
-- **Andra siffran höjs** vid nya funktioner och fixar (1.6 → 1.7).
-- **Första siffran höjs** när lagringsformatet ändras (till exempel byte från `localStorage` till IndexedDB). Då krävs alltid en migrering av befintlig data.
+- Versionen står i en enda konstant: `const APP_VERSION = '2.0'` överst i scriptet. Den visas i sidomenyn (`#appVersion`). Ändra den inte på något annat ställe.
+- **Regel, gemensam för hela sviten** (alla appar och startsidan började på 2.0 den 2026-12-03, därefter räknar varje app sin egen version):
+  - **Andra siffran höjs** vid nya funktioner och fixar (2.0 → 2.1).
+  - **Första siffran höjs** vid stora steg, och alltid när lagringsformatet ändras (till exempel byte från `localStorage` till IndexedDB). Då krävs alltid en migrering av befintlig data.
+  - Äldre versionsnummer (1.x) i texter och commits avser tiden före omräkningen. Numren jämförs aldrig som tal.
 - **Höj alltid versionen vid varje ändring av `practiceplanner.html`.** När en service worker finns styr versionen dess cache.
 - Appens version och `schema`-versionen i exportfilen är två olika saker.
 
