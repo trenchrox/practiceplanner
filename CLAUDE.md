@@ -19,7 +19,7 @@ Det gemensamma för sviten (jämförelse av apparna, förslaget om gemensam prof
 |---|---|
 | `practiceplanner.html` | Hela appen (~470 kB, varav ca 280 kB bilder). Typsnitten är base64-inbäddade i `@font-face`. |
 | `index.html` | Liten omdirigering till `practiceplanner.html`, så att rotadressen öppnar appen i stället för att ge 404. Ingen app-kod, ingen version att höja. |
-| `docs/manual.html` | Manualen (källan), med skärmbilderna inbäddade. Ändras ett arbetsflöde eller en knappetikett ska manualen följa med. |
+| `docs/manual.html` | Manualen (källan), med skärmbilderna inbäddade. Manualen uppdateras enligt regeln "Manualen: samla tio ändringar" nedan. |
 | `docs/make_manual_pdf.cjs` | Bygger `docs/practiceplanner-manual.pdf` ur manualen (`node docs/make_manual_pdf.cjs`). Webbsidan och PDF:en kopieras till `trenchrox/handbollssviten` (`manualer/`). |
 | `.nojekyll` | Tom fil som stänger av Jekyll på Pages. |
 | `suite-schema.md` | Sviteövergripande ID- och dataformat, version 1. Kopia, ska hållas lika i alla repon. |
@@ -127,6 +127,10 @@ Inget av detta är byggt, med ett undantag: Svitbandet (se längst ner) läser `
 - Gemensam profil (se ovan).
 - Testa på en riktig iPad: stående och liggande, touch, tillägg via `+`, utskrift, och särskilt **+ Planbild** (Playbook i en iframe, ritning med fingret, både i Safari och som installerad app).
 - Drag och släpp med touch är obeprövat på iPad.
+
+## Manualen: samla tio ändringar (regel från 2026-12-07)
+
+Manualen (`docs/manual.html` och `docs/practiceplanner-manual.pdf`) skrivs **inte om vid varje ändring**. Samla ändringar i `docs/manual-att-uppdatera.md`, en rad per ändring som påverkar vad en användare ser eller gör (version, vad som ändrats, vilket avsnitt som berörs). När listan har **10 ändringar**: skriv om manualen, bygg om PDF:en (`node docs/make_manual_pdf.cjs`) och kopiera båda till `trenchrox/handbollssviten` (`manualer/`), töm listan och sätt manualens versionstext till den nya versionen. Fram till dess står manualens versionstext kvar på den version den senast uppdaterades till. Versionshöjning, tester och commit-meddelanden gäller som vanligt. Användaren kan be om en uppdatering före tio, och då gäller det den gången. Regeln är gemensam för hela sviten.
 
 ## Arbetssätt
 
