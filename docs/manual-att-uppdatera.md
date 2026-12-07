@@ -8,3 +8,4 @@ Manualen beskriver senast version 2.3.
 
 | Version | Ändring | Avsnitt |
 | --- | --- | --- |
+| 2.4 | Matchanalys är aktiverad i bandet överst. | Bandet |
