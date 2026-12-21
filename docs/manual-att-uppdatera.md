@@ -8,3 +8,4 @@ Manualen beskriver senast version 2.4.
 
 | Version | Ändring | Avsnitt |
 | --- | --- | --- |
+| 2.5 | Den inbyggda övningen RE1 Spegeln har ny text: ledaren (tränare eller målvakt) gör ett utfall och de andra följer efter, i stället för sidosteg fram och tillbaka. | Övningsbanken |
