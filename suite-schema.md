@@ -4,6 +4,8 @@ Version 1 · gäller Teambuilder, Tracker, Playbook, PracticePlanner och analysv
 
 Tillägg 2026-11-18 (valfria fält, ingen ny version): målvaktsspår, planbilder (`dgm_`, `diagram@1`) och `extraDiagrams`. Se avsnitt 3 och 4.
 
+Tillägg 2026-12-22 (valfria fält, ingen ny version): `seasons` och `season` i PracticePlanners exportfil. Se avsnitt 3.
+
 Lägg den här filen i varje repo och hänvisa till den från CLAUDE.md, så att alla appar använder samma ID:n.
 
 ## 1. ID-regler
@@ -89,9 +91,16 @@ Målvaktsspåret är ett vanligt spår med det valfria fältet `"kind": "gk"` (h
 ### Fil för export och import
 ```json
 { "schema": "handbollssviten/planner@1", "exercises": [], "sessions": [], "groups": [],
-  "extraDiagrams": { "ex_FS9": [ { "id": "dgm_7c5r2k9t", "caption": "Variant 1: två bollar", "diagram": { } } ] } }
+  "extraDiagrams": { "ex_FS9": [ { "id": "dgm_7c5r2k9t", "caption": "Variant 1: två bollar", "diagram": { } } ] },
+  "seasons": [ { "id": "ssn_2026_27", "name": "2026/27", "start": "2026-08-15", "end": "2027-04-30",
+    "days": [ { "id": "day_k3m9x2pq", "weekday": 2, "venue": "Hallen", "time": "17:30", "lengthMin": 90,
+                "levelSplit": true, "levels": ["Nivå 1–2"], "doubleCourt": true, "gkTrack": false } ],
+    "breaks": [ { "from": "2026-12-21", "to": "2027-01-06", "name": "Jul och nyår" } ] } ],
+  "season": "ssn_2026_27" }
 ```
 `extraDiagrams` (valfritt) innehåller planbilder som tränaren lagt på **inbyggda** övningar, per övnings-id. Planbilder på egna övningar ligger i övningens `diagrams`. Äldre filer utan fältet läses som förut.
+
+`seasons` (valfritt, sedan PracticePlanner 2.7) är planerarens säsonger med träningsdagar (`days`) och uppehåll (`breaks`). `weekday` är 0–6 med söndag som 0. `season` (valfritt) är id för den säsong som visas. Ett pass hör till en träningsdag genom `dayId` och `date`. Äldre filer saknar fälten och importeras som förut. Mottagaren ska rensa säsongerna: okända fält bort, datum som `ÅÅÅÅ-MM-DD`, tid som `TT:MM`.
 
 ## 4. Planbild (`handbollssviten/diagram@1`)
 
