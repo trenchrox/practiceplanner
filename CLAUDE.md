@@ -89,7 +89,7 @@ Bilderna i förklaringarna ligger i konstanten `IMG` (övnings-id → lista med 
 
 Säsongsobjektet (`seasons[]`: namn, första och sista träning, träningsdagar, uppehåll) är härlett ur `renderSetup` och `occurrences`. Läs koden innan du förlitar dig på fälten.
 
-Export och import är filen `{ schema: 'handbollssviten/planner@1', exercises, sessions, groups }`. **Teman och säsongsdata följer inte med.** Import och export ska följa `suite-schema.md`. Ändras formatet höjs versionen i `schema` (`planner@2`) och äldre filer ska fortfarande kunna läsas.
+Export och import är filen `{ schema: 'handbollssviten/planner@1', exercises, sessions, groups, extraDiagrams, seasons, season }`. `seasons` (säsongerna) och `season` (id för den säsong som visas) är valfria fält sedan 2.7 och saknas i äldre filer. Vid import rensas säsonger med `cleanSeason()`, nya läggs till, och en som finns med samma id men annat innehåll ersätts bara efter fråga. **Tema, vy och aktuellt pass följer inte med.** Ångra (`undoStack`, `pushUndo`, `undo`) ligger bara i minnet och sparas inte. Import och export ska följa `suite-schema.md`. Ändras formatet höjs versionen i `schema` (`planner@2`) och äldre filer ska fortfarande kunna läsas.
 
 Nya fält läggs till som valfria med standardvärde (som `S.theme`) i stället för att kräva ny data.
 
