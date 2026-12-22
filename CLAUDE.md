@@ -33,7 +33,7 @@ Följer Tracker (`trenchrox/handball_g_trk`), eftersom båda är arbetsverktyg f
 
 - **Typsnitt:** `Big Shoulders` 700 för rubriker och siffror (smalt, rubrikstorlekarna är därför höjda ca 40 %), `Instrument Sans` 400 och 700 för text. Båda är kopierade som base64 ur Trackers fil. Vikt 600 mappas till 700.
 - **Hörn:** 0 (skarpa), som Tracker.
-- **Accent:** turkos, `--accent: #1ed6bd` (mörkt) och `#0a8f7f` (ljust). Vald för att ingen annan app i sviten använder den. Gult är Tracker, blått Teambuilder, grönt Playbook, rött/rosa, orange och ljusblått används av kompendierna och manualerna. Använd turkos för primärknappar, aktiv menyrad, fokusring och filter. Gult, grönt och rött finns bara som statusfärger (påbörjad, planerad, för långt) och i övningsgruppernas färger.
+- **Accent:** turkos, `--accent: #1ed6bd` (mörkt) och `#087a6c` (ljust, mörkare sedan 2.8 för att vit text ska nå 4,5:1). Vald för att ingen annan app i sviten använder den. Gult är Tracker, blått Teambuilder, grönt Playbook, rött/rosa, orange och ljusblått används av kompendierna och manualerna. Använd turkos för primärknappar, aktiv menyrad, fokusring och filter. Gult, grönt och rött finns bara som statusfärger (påbörjad, planerad, för långt) och i övningsgruppernas färger.
 - **Tokens** på `:root`: `--bg`, `--panel`, `--card`, `--card2`, `--line`, `--text`, `--muted`, `--accent`, `--on-accent`, `--yellow`, `--blue`, `--green`, `--purple`, `--red`. Ytor är Trackers `#1c1c1e` och `#2c2c2e`.
 - **Ljust tema:** `body.light` ändrar tokens. Valet sparas i `S.theme` (`'dark'` eller `'light'`, saknas = mörkt) och `applyTheme()` sätter klassen och `theme-color`.
 - **Övningsgrupper** har färg i konstanten `GROUPS` (FP, SK, HA, LK, FS, OF, målvakt, BAS, EG). Färgerna är Apple-paletten som Tracker använder.
@@ -43,7 +43,7 @@ Följer Tracker (`trenchrox/handball_g_trk`), eftersom båda är arbetsverktyg f
 ## Filens struktur
 
 1. `<head>`: meta (viewport med `viewport-fit=cover`, `theme-color`, `color-scheme`, `apple-mobile-web-app-capable`), `@font-face`, ett `<style>`-block.
-2. `<body>`: `<nav class="side">`, översiktsvyn `#overView`, planvyn `#planView` (bank + passplan), dialogerna `#dlgEx`, `#dlgSess`, `#dlgNewEx`, `#print` och `#toast`.
+2. `<body>`: `<nav class="side">`, översiktsvyn `#overView`, planvyn `#planView` (bank + passplan), dialogerna `#dlgEx`, `#dlgSess`, `#dlgNewEx`, `#dlgDg`, `#dlgAsk`, `#print` och `#toast`.
 3. Ett `<script>` utan moduler. Ordning: `APP_VERSION`, konstanter (`BUILTIN` = inbyggda övningar, `GROUPS`, `CHIPS`, `KEY`), tillstånd (`S`), `load`/`save`, hjälpfunktioner (`rid`, `esc`, `toast`), bank (`renderBank`), passplan (`render`, `addBlock`, drag och släpp), dialoger, import/export, utskrift (`buildPrint`), säsong och översikt (`occurrences`, `renderOverview`, `renderSetup`), `show()`.
 
 ### Vyer
@@ -63,7 +63,7 @@ Följer Tracker (`trenchrox/handball_g_trk`), eftersom båda är arbetsverktyg f
 
 ## Datamodell
 
-Lagring: `localStorage`, nyckel `handbollssviten.practiceplanner.v1` (äldre nyckel `handbollssviten.passplaneraren.v1` läses om den nya saknas). **Hela appens data är ett JSON-objekt `S`.** `save()` skriver hela objektet.
+Lagring: `localStorage`, nyckel `handbollssviten.practiceplanner.v1` (äldre nyckel `handbollssviten.passplaneraren.v1` läses om den nya saknas). **Hela appens data är ett JSON-objekt `S`.** `save()` skriver hela objektet. Utanför `S` finns en enda nyckel till: `handbollssviten.practiceplanner.backup` (tidpunkten för senaste export, millisekunder som text, sedan 2.8). Den visas som "Senaste backup" i menyn, följer inte med i exporten och kan läsas av startsidan.
 
 ```
 S = { own: [exercise],        // egna övningar (inbyggda ligger i BUILTIN i koden)
@@ -73,6 +73,8 @@ S = { own: [exercise],        // egna övningar (inbyggda ligger i BUILTIN i kod
       season?, current, view, theme? }
 
 session = { id: ses_…, name, date, venue, lengthMin, levelSplit, doubleCourt,
+            time?,              // starttid "TT:MM" (från träningsdagen eller "Ändra passet"); finns den visas klockslag i stället för minuter
+            seasonId?,
             dayId?,             // koppling till träningsdag i säsongen
             tracks: [{ id: trk_…, name, court: 'A'|'B'|'G', groupId: grp_…|null,
                        kind?: 'gk' }],   // kind 'gk' = målvaktsspår, max ett per pass, alltid sist
@@ -90,6 +92,14 @@ Bilderna i förklaringarna ligger i konstanten `IMG` (övnings-id → lista med 
 Säsongsobjektet (`seasons[]`: namn, första och sista träning, träningsdagar, uppehåll) är härlett ur `renderSetup` och `occurrences`. Läs koden innan du förlitar dig på fälten.
 
 Export och import är filen `{ schema: 'handbollssviten/planner@1', exercises, sessions, groups, extraDiagrams, seasons, season }`. `seasons` (säsongerna) och `season` (id för den säsong som visas) är valfria fält sedan 2.7 och saknas i äldre filer. Vid import rensas säsonger med `cleanSeason()`, nya läggs till, och en som finns med samma id men annat innehåll ersätts bara efter fråga. **Tema, vy och aktuellt pass följer inte med.** Ångra (`undoStack`, `pushUndo`, `undo`) ligger bara i minnet och sparas inte. Import och export ska följa `suite-schema.md`. Ändras formatet höjs versionen i `schema` (`planner@2`) och äldre filer ska fortfarande kunna läsas.
+
+Sedan 2.8:
+- **Inget demopass.** En ny användare börjar med `sessions: []` och säsongsinställningen har en tom träningsdag. Inga klubbnamn står i koden. "Grupp och dag" i passdialogen hämtas ur säsongens träningsdagar (`venueOptions()`); ett värde som redan står på ett pass finns alltid kvar i listan.
+- **Dialoger:** öppna dem med `openDlg(d)` (namn från rubriken, markören i första fältet). Enter i ett fält klickar dialogens `.btn.primary`, Esc stänger. Använd `ask({title, text, ok, danger, input?})` i stället för `confirm()` och `prompt()`, och `fieldErr(input, text)` för besked vid ett fält.
+- **Ångra** täcker även ett borttaget pass (`removeSession`, posten `{del, idx}` i `undoStack`) och "Utgå från förra passet" (`copyFrom`). `toast(text, {label, fn})` ger ett besked med knapp.
+- **Klockslag:** `clk(s, min)`, `rangeTxt(s, b)` och `l1Txt()` skriver tider. Använd dem i stället för att skriva ut `startMin` direkt.
+- **Menyn:** huvudknappen är "Planera nästa träning" (`planNext()`), "Löst pass" skapar ett pass utanför säsongen.
+- **Översikten** börjar vid aktuell vecka; veckor som passerat ligger bakom knappen "Visa tidigare veckor" (`showPastWeeks`, bara i minnet).
 
 Nya fält läggs till som valfria med standardvärde (som `S.theme`) i stället för att kräva ny data.
 

@@ -67,7 +67,8 @@ a.nav{text-decoration:none;color:inherit;box-sizing:border-box}
 .day{background:var(--card);border-left:4px solid var(--st);padding:10px 14px;min-width:200px;min-height:64px;text-align:left;border-top:0;border-right:0;border-bottom:0}
 .day:hover{background:var(--card2)}
 .day .d1{font-weight:700}.day .d2{font-size:12px;color:var(--muted);margin-top:2px}.day .d3{font-size:12px;color:var(--muted)}
-.day.past{opacity:.55}
+.day.past{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.day.past .d1{font-weight:600}
 .day.big{min-width:260px;padding:14px 16px}.day.big .d1{font:700 22px 'Big Shoulders','Instrument Sans',sans-serif}
 .next{margin-bottom:6px}
 .setup{max-width:820px}
@@ -88,7 +89,7 @@ aside.bank{border-right:1px solid var(--line);display:flex;flex-direction:column
 .chip[aria-pressed="true"]{color:#000;background:var(--c,var(--accent));border-color:var(--c,var(--accent))}
 .bank-list{overflow:auto;padding:10px 12px 40px;flex:1}
 .bank-sec{font:700 12px 'Instrument Sans',sans-serif;color:var(--muted);margin:14px 2px 6px}
-.ex{display:grid;grid-template-columns:4px 1fr;background:var(--card);margin-bottom:6px;cursor:grab;user-select:none}
+.ex{display:grid;grid-template-columns:4px 1fr auto;background:var(--card);margin-bottom:6px;cursor:grab;user-select:none}
 .ex:hover{background:var(--card2)}
 .ex .stripe{background:var(--c)}
 .ex .body{padding:7px 10px}
@@ -113,7 +114,7 @@ section.plan{display:flex;flex-direction:column;min-width:0;min-height:0}
 .track-h .gkb{font-size:11px;font-weight:700;color:var(--red);margin-left:6px}
 .track.gk{background:rgba(255,69,58,.05)}
 .track-h .used{font-size:12px;color:var(--muted)}
-.track-h .used.over{color:var(--red);font-weight:700}
+.track-h .used.toolong{color:var(--red);font-weight:700}
 .track-h select{width:100%;margin-top:4px;background:var(--card);border:1px solid var(--line);padding:3px 6px;font-size:12px}
 .lines{position:absolute;inset:0;pointer-events:none;background-image:
   linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px);
@@ -124,7 +125,7 @@ section.plan{display:flex;flex-direction:column;min-width:0;min-height:0}
 .blk.lift{outline:2px solid var(--accent);box-shadow:0 6px 18px rgba(0,0,0,.45);z-index:4;cursor:grabbing}
 .blk.all{background:#3a3a3c}
 .blk.krock{outline:2px solid var(--red)}
-.blk .l1{font-size:11.5px;color:var(--muted);font-weight:600}
+.blk .l1{font-size:11.5px;color:var(--text);opacity:.82;font-weight:600}
 .blk .l2{font-weight:700;line-height:1.25}
 .blk .l2 .code{color:var(--c);margin-right:5px}
 .blk .rz{position:absolute;left:0;right:0;bottom:0;height:9px;cursor:ns-resize;background:linear-gradient(transparent 3px,var(--c) 3px,var(--c) 5px,transparent 5px)}
@@ -135,13 +136,15 @@ section.plan{display:flex;flex-direction:column;min-width:0;min-height:0}
 .empty{border:1px dashed var(--line);color:var(--muted);padding:30px;text-align:center;max-width:560px;margin:40px auto}
 /* ---------- Ljust tema ---------- */
 html:has(body.light){background:#f2f2f7;color-scheme:light}
-body.light{--bg:#f2f2f7;--panel:#fafafc;--card:#ffffff;--card2:#e8e8ed;--line:rgba(0,0,0,.12);--text:#1c1c1e;--muted:#6b6b72;
-  --yellow:#b8860b;--blue:#0a6fdc;--green:#248a3d;--purple:#8e3fc2;--red:#d70015;--accent:#0a8f7f;--on-accent:#fff;color-scheme:light}
+body.light{--bg:#f2f2f7;--panel:#fafafc;--card:#ffffff;--card2:#e8e8ed;--line:rgba(0,0,0,.12);--text:#1c1c1e;--muted:#58585f;
+  --yellow:#b8860b;--blue:#0a6fdc;--green:#248a3d;--purple:#8e3fc2;--red:#d70015;--accent:#087a6c;--on-accent:#fff;color-scheme:light}
 body.light .ex,body.light .day,body.light .stat,body.light .dayrow{box-shadow:0 0 0 1px var(--line)}
-body.light .ex .code,body.light .blk .l2 .code{color:color-mix(in srgb,var(--c) 62%,#000)}
+body.light .ex .code,body.light .blk .l2 .code{color:color-mix(in srgb,var(--c) 45%,#000)}
+.blk .l2 .code{color:color-mix(in srgb,var(--c) 55%,#fff)}
 body.light .blk.all{background:#dcdce1}
 body.light .lines{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(rgba(0,0,0,.05) 1px,transparent 1px)}
-body.light .chip[aria-pressed="true"]{color:#fff}
+body.light .chip[aria-pressed="true"]{color:#000}
+body.light .chip[aria-pressed="true"][data-i="0"]{color:#fff}
 body.light dialog::backdrop{background:rgba(0,0,0,.35)}
 .eximgs{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 4px}
 .eximgs figure{margin:0;flex:1 1 220px;min-width:0}
@@ -181,7 +184,7 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 .check{display:flex;gap:8px;align-items:center;margin-top:10px}
 .check input{width:auto}
 .durctl{display:flex;align-items:center;gap:6px;margin-top:6px}
-.durctl button{width:34px;height:30px;background:var(--card);border:1px solid var(--line)}
+.durctl button{width:48px;height:44px;font-size:20px;font-weight:700;background:var(--card);border:1px solid var(--line)}
 .durctl b{min-width:70px;text-align:center}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--on-accent);font-weight:700;padding:8px 14px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:1}
@@ -196,7 +199,7 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 }
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
 /* ---------- Stående iPad och smala fönster ---------- */
-#moreBtn,.plan-bar,.bank-close,.bank-back,.addb{display:none}
+#moreBtn,.plan-bar,.bank-close,.bank-back{display:none}
 @media (max-width:980px){
   .app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
   nav.side{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px;padding:8px max(12px,env(safe-area-inset-left));border-right:0;border-bottom:1px solid var(--line);overflow:visible}
@@ -223,12 +226,53 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
   .scroll{padding:10px 12px 60px}
 }
 @media (max-width:980px),(hover:none){
-  .addb{display:block;background:var(--accent);color:var(--on-accent);border:0;width:44px;font:700 22px/1 'Instrument Sans',sans-serif}
-  .ex{grid-template-columns:4px 1fr auto}
   .ex .body{padding:10px 12px}
 }
 @media (max-width:640px){.week{grid-template-columns:1fr}.days.cols{grid-template-columns:1fr}.days.cols .day{grid-column:auto}}
 @media (prefers-reduced-motion:reduce){aside.bank{transition:none}}
+
+/* ---------- 2.8: hovring, fokus, tryckytor, besked ---------- */
+.addb{display:block;background:var(--accent);color:var(--on-accent);border:0;width:44px;min-height:44px;font:700 22px/1 'Instrument Sans',sans-serif}
+.addb:hover{filter:brightness(1.12)}
+.ex{cursor:pointer}
+.chip:hover{color:var(--text);border-color:var(--muted)}
+.chip[aria-pressed="true"]:hover{filter:brightness(1.1);color:#000}
+.blk:hover{filter:brightness(1.12)}
+.btn.primary:hover{background:var(--accent);filter:brightness(1.1)}
+.btn.danger:hover{background:var(--red);color:#fff}
+body.light .btn.danger:hover{color:#fff}
+.durctl button:hover{background:var(--card2)}
+.track-h{height:62px;overflow:hidden}
+.track-h.has-sel{height:92px}
+.track-h .used{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid{align-content:start}
+.blk.late{background:color-mix(in srgb,var(--red) 26%,var(--card2))}
+.blk.late .l1{opacity:1}
+.late-zone{position:absolute;left:0;right:0;bottom:0;background:repeating-linear-gradient(135deg,rgba(255,69,58,.10) 0 8px,transparent 8px 16px);pointer-events:none}
+.sumline{margin:14px 0 24px;font-size:15px}
+.sumline b{font:700 26px 'Big Shoulders','Instrument Sans',sans-serif;margin-right:4px}
+.pastbar{margin:4px 0 10px}
+.copybox{border:1px dashed var(--line);padding:16px 18px;margin:0 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:900px}
+.copybox select{background:var(--card);border:1px solid var(--line);padding:8px 10px;min-height:40px;max-width:320px}
+.err{color:var(--red);font-size:12.5px;font-weight:700;margin-top:4px}
+[aria-invalid="true"]{border-color:var(--red)!important}
+.bkinfo{font-size:11.5px;color:var(--muted);padding:0 10px 6px 13px}
+.toast button{margin-left:12px;background:transparent;border:2px solid currentColor;color:inherit;font-weight:700;padding:3px 10px;min-height:32px}
+.toast.act{pointer-events:auto}
+#dlgAsk{max-width:460px}
+@media (hover:none),(pointer:coarse){
+  .chip{min-height:44px;min-width:44px;padding:8px 12px;font-size:13px}
+  .btn,.nav,nav.side select,.copybox select,.track-h select{min-height:44px}
+  .track-h.has-sel{height:112px}
+  .eximgs figcaption .lnk{min-height:44px;padding:10px 12px}
+  .blk .rz{height:22px;background:linear-gradient(transparent 14px,var(--c) 14px,var(--c) 18px,transparent 18px)}
+  .blk.tall .rz{height:44px;background:linear-gradient(transparent 36px,var(--c) 36px,var(--c) 40px,transparent 40px)}
+  .form input,.form select{min-height:44px}
+  .check input{width:22px;height:22px}
+}
+@media (max-height:960px) and (min-width:981px){nav.side{padding:10px 14px;gap:2px}nav.side .brand{margin-bottom:8px}.nav{padding:6px 10px}.navlbl{margin:8px 0 2px}.navfoot{padding-top:8px}}
+@media (max-height:880px) and (min-width:981px){nav.side{gap:0}.nav{padding:5px 10px}.nav small{margin-top:0;line-height:1.25}.navlbl{margin:6px 0 2px}nav.side .navspacer{min-height:0}}
+@media (max-width:980px){.bkinfo{display:none}nav.side.more-open .bkinfo{display:block}}
 </style>
 </head>
 <body>
@@ -239,7 +283,8 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
     <button class="nav view" id="goPlan">Planera pass</button>
     <label class="navlbl" for="sessSel">Pass</label>
     <select id="sessSel"></select>
-    <button class="nav primary" id="newSess">Nytt pass</button>
+    <button class="nav primary" id="nextBtn">Planera nästa träning</button>
+    <button class="nav" id="newSess">Löst pass<small>Cup eller extraträning utanför säsongen</small></button>
     <button class="nav" id="moreBtn" aria-expanded="false" aria-controls="sideNav">Mer ▾</button>
     <button class="nav more" id="newEx">Ny övning<small>Lägg en egen övning i banken</small></button>
     <div class="navlbl">Grupper och filer</div>
@@ -249,6 +294,7 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
     <input type="file" id="fileIn" accept="application/json" hidden>
     <div class="navspacer"></div>
     <button class="nav more" id="exportBtn" title="Spara pass, säsonger, egna övningar, grupper och planbilder som en fil">⬇ Exportera backup<small>Pass, säsonger, egna övningar och grupper</small></button>
+    <div class="bkinfo more" id="bkInfo"></div>
     <button class="nav more" id="themeBtn"><span id="themeIc">☾</span> <span id="themeLb">Mörkt läge</span></button>
     <div class="navfoot">Sparas i den här webbläsaren. Exportera backup för att spara eller flytta till en annan dator.<br><span id="appVersion"></span></div>
   </nav>
@@ -278,6 +324,7 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 <dialog id="dlgSess"></dialog>
 <dialog id="dlgNewEx"></dialog>
 <dialog id="dlgDg" aria-label="Rita planbild"></dialog>
+<dialog id="dlgAsk"></dialog>
 
 <script>
 const BUILTIN = [{"id": "ex_FP1", "code": "FP1", "name": "Skålen", "group": "FP", "age": "9–14 år", "steps": ["Stå två och två, fem meter isär.", "Passa med stämpassning och fånga i skålen.", "För bollen direkt upp till kastaxeln innan du passar tillbaka.", "2 × 20 passningar."], "trains": "säkra händer och att snabbt komma i kastläge.", "think": ["Tummar och pekfingrar bildar en triangel.", "Mjuka armar – dra in bollen mot kroppen."], "easier": "mjuk boll och tre meter.", "harder": "längre avstånd eller fånga med en hand.", "watch": "att bollen inte studsar ut ur händerna.", "source": "utespelare"}, {"id": "ex_FP2", "code": "FP2", "name": "Vägg och boll", "group": "FP", "age": "9–14 år", "steps": ["Stå tre till fem meter från en vägg.", "Passa mot väggen och fånga i skålen.", "Växla hand efter tio passningar."], "trains": "fånga, passa och den svaga handen – helt på egen hand.", "think": ["Motsatt fot fram.", "Titta på bollen hela vägen in."], "easier": "närmare väggen.", "harder": "räkna hur många i rad du klarar – slå ditt rekord.", "watch": "att armbågen är över axelhöjd i passningen.", "source": "utespelare"}, {"id": "ex_FP3", "code": "FP3", "name": "Passa i rörelse", "group": "FP", "age": "11–14 år", "steps": ["Två och två springer bredvid varandra, tre meter isär.", "Passa fram och tillbaka längs planen.", "Öka avståndet när det går bra."], "trains": "att fånga och passa utan att tappa fart.", "think": ["Passa framför kompisen, inte bakom.", "Tre steg – sedan måste bollen iväg."], "easier": "jogga lugnt.", "harder": "spring snabbare eller passa över en spelare som springer emellan.", "watch": "att passningen läggs framför löparen.", "source": "utespelare"}, {"id": "ex_FP4", "code": "FP4", "name": "Studspass", "group": "FP", "age": "11–14 år", "steps": ["Stå två och två, fem meter isär.", "Gör en stämpassning mot golvet ungefär två tredjedelar bort.", "Bollen ska studsa upp till kompisens händer."], "trains": "en passning som tar sig förbi en försvarare.", "think": ["Samma rörelse som stämpassningen – bara riktad nedåt."], "easier": "kortare avstånd.", "harder": "studspass i rörelse.", "watch": "att bollen studsar upp i midjehöjd hos mottagaren.", "source": "utespelare"}, {"id": "ex_FP5", "code": "FP5", "name": "Passa och följ", "group": "FP", "age": "9–14 år", "steps": ["Fyra koner i en fyrkant, en eller två spelare vid varje kon.", "Passa till nästa kon och spring efter din passning.", "Byt håll efter en minut."], "trains": "passa, fånga och röra sig efter passningen.", "think": ["Skålen redo innan bollen kommer.", "Ropa namnet på den du passar."], "easier": "två bollar färre och lugnt tempo.", "harder": "två bollar samtidigt.", "watch": "att ingen står still och väntar.", "source": "utespelare"}, {"id": "ex_FP6", "code": "FP6", "name": "Tre steg och passa", "group": "FP", "age": "11–14 år", "steps": ["Ta emot bollen, gör tre steg framåt och passa med stämpassning.", "Kör i tre tempon: gå, småspring, full fart."], "trains": "att samordna stegen och passningen.", "think": ["Vänster – höger – vänster för högerhänt.", "Bollen upp i kastläge under stegen."], "easier": "gå igenom stegen utan boll först.", "harder": "full fart och en passning mot en löpande kompis.", "watch": "att det inte blir fler än tre steg.", "source": "utespelare"}, {"id": "ex_FP7", "code": "FP7", "name": "Passa 4 och 4", "group": "EG", "age": "9–14 år", "steps": ["Fyra och fyra med en boll.", "Passa till en kompis och spring runt en annan kompis.", "Börja nära och öka avståndet. Lägg till studspass, passning med sidsteg och passning efter ett litet hopp."], "trains": "passa och röra sig efter passningen – bra uppvärmning medan västarna delas ut.", "think": ["Spring runt kompisen direkt efter passningen.", "Skålen redo innan bollen kommer."], "easier": "kort avstånd och bara stämpassningar.", "harder": "längre avstånd och fler sorters passningar.", "watch": "att bollen inte stannar.", "source": "lugi", "origGroup": "FP"}, {"id": "ex_FP8", "code": "FP8", "name": "Passningsstegen 2 och 2", "group": "EG", "age": "9–14 år", "steps": ["Stå två och två, tre till fem meter isär.", "Gör 8–12 passningar var av varje sort: tvåhands bröstpass, studspass, passning över huvudet, kort enhandspass, passning med sidsteg och passning efter ett litet hopp."], "trains": "många olika passningar med rätt teknik.", "think": ["Mjuka händer och hög armbåge.", "Aktiva fötter när du passar i sidled."], "easier": "färre sorter och kortare avstånd.", "harder": "snabbare tempo och längre avstånd.", "watch": "att varje sort görs rätt innan tempot ökar.", "source": "lugi", "origGroup": "FP"}, {"id": "ex_FP9", "code": "FP9", "name": "Passning och löpning till mittlinjen", "group": "EG", "age": "9–14 år", "steps": ["Två och två med en boll innanför 9-meterslinjen.", "Öva olika passningar och löpningar: höger och vänster hand, framåt, bakåt och i sidled, mellan benen.", "På signal springer båda till mittlinjen och tillbaka – som tävling eller med grodhopp och utfallssteg."], "trains": "passningsteknik i rörelse, och fart på signal.", "think": ["Rätt teknik även när det går fort."], "easier": "bara framåt och bakåt.", "harder": "tävling två par mot varandra.", "watch": "att tekniken håller i alla varianter.", "source": "lugi", "origGroup": "FP"}, {"id": "ex_FP10", "code": "FP10", "name": "Passning i båge runt kon", "group": "EG", "age": "11–14 år", "steps": ["En spelare står still och passar, den andra rör sig.", "Den som rör sig backar i en båge runt en kon och tar emot passningar på olika sidor.", "Samma sak med hoppskott, med sidopass, och i sidled där kroppen roteras ungefär 90 grader åt varje håll."], "trains": "passningar och fotarbete i rörelse.", "think": ["Fötterna jobbar hela tiden.", "Ta emot bollen i kastläge."], "easier": "gå istället för att backa.", "harder": "högre tempo och hoppskott.", "watch": "att spelaren inte stannar när bollen kommer.", "source": "lugi", "origGroup": "FP"}, {"id": "ex_FP11", "code": "FP11", "name": "Löpning – passning – kullerbytta", "group": "EG", "age": "9–14 år", "steps": ["Fyra tjockmattor i en fyrkant, en grupp vid varje matta, en boll.", "Spelaren en station före bollen springer diagonalt till motsatt matta, får bollen och passar vidare till den första i gruppen dit hon springer.", "Framme gör hon en kullerbytta framåt på mattan och ställer sig sist i kön.", "Bollen flyttas en station i taget medan spelarna springer diagonalt."], "trains": "passningar i rörelse med hög kvalitet – och lite lek.", "think": ["Starta direkt så att passningarna flyter.", "Hög passningskvalitet före fart."], "easier": "gå istället för att springa.", "harder": "två bollar samtidigt, eller brottning på mattan efter kullerbyttan.", "watch": "att passningen kommer fram innan löparen bromsar.", "source": "lugi", "origGroup": "FP"}, {"id": "ex_FP12", "code": "FP12", "name": "Tajming och fotarbete", "group": "EG", "age": "13–14 år", "steps": ["Kön står 15 meter bakom mittnian.", "M9 springer fram med bollen och passar.", "Nästa i kön rör sig ut till högernio och passar, nästa till högersexan, sedan högernio igen, mittnia, vänsternio, vänstersexan och så vidare.", "Spring tillbaka till kön efter din passning."], "trains": "tajming i rörelserna och att komma rätt i passningen.", "think": ["Kom i fart in i passningen.", "Titta upp innan du får bollen."], "easier": "långsamt tempo och färre positioner.", "harder": "rejäl kontakt innan passningen.", "watch": "att varje spelare kommer i rätt tid.", "source": "lugi", "origGroup": "FP"}, {"id": "ex_SK1", "code": "SK1", "name": "Stämskott mot prick", "group": "SK", "age": "9–14 år", "steps": ["Häng koner eller en ring i målet.", "Skjut stämskott från sex till sju meter.", "Peka dit du siktar efter skottet."], "trains": "precision och en ren skottrörelse.", "think": ["Motsatt fot fram, armbågen över axelhöjd.", "Armen passerar örat."], "easier": "större mål och närmare.", "harder": "mindre prick eller skott med den svaga handen.", "watch": "att armen följer igenom mot pricken.", "source": "utespelare"}, {"id": "ex_SK2", "code": "SK2", "name": "Stegrytm utan boll", "group": "SK", "age": "9–14 år", "steps": ["Tejpa tre markeringar på golvet – se skoavtrycken.", "Gå stegen: vänster – höger – vänster (högerhänt).", "Sedan småspring, och sist med boll."], "trains": "rätt rytm innan bollen kommer in.", "think": ["Det sista steget är längst.", "Säg stegen högt: ”ett – två – tre”."], "easier": "bara gå.", "harder": "full fart och avsluta med ett hopp.", "watch": "att det sista steget tas med rätt fot.", "source": "utespelare"}, {"id": "ex_SK4", "code": "SK4", "name": "Hoppskott över kon", "group": "SK", "age": "13–14 år", "steps": ["Ställ en rad låga koner framför målområdet.", "Tre steg, avstamp på motsatt ben.", "Hoppa fram och högt över konerna och skjut."], "trains": "höjd och längd i hoppskottet.", "think": ["Det sista steget explosivt och långt.", "Andra knät upp, landa på samma ben."], "easier": "hoppa bara upp, utan konerna.", "harder": "hoppa fram och åt sidan förbi konerna.", "watch": "att spelaren landar på samma ben som hen hoppade från.", "source": "utespelare"}, {"id": "ex_SK5", "code": "SK5", "name": "Genom ringen", "group": "SK", "age": "9–14 år", "steps": ["En kompis håller en hulahoppring en bit framför målet.", "Skjut genom ringen.", "Byt höjd på ringen efter fem skott."], "trains": "precision och att styra höjden på skottet.", "think": ["Titta på ringen, inte på bollen.", "Följ igenom med armen."], "easier": "stor ring nära.", "harder": "ringen hålls lågt – sikta på låga hörnen.", "watch": "att kompisen som håller ringen står vid sidan, inte bakom.", "source": "utespelare"}, {"id": "ex_SK6", "code": "SK6", "name": "Jorden runt", "group": "SK", "age": "11–14 år", "steps": ["Märk ut fem platser runt målområdet.", "Gör mål från varje plats i tur och ordning.", "Vem klarar alla först?"], "trains": "skott från olika vinklar.", "think": ["Samma teknik från alla platser.", "Skjut inte mot målvaktens huvud."], "easier": "närmare målet.", "harder": "en målvakt i målet.", "watch": "att tekniken inte försvinner när det blir tävling.", "source": "utespelare"}, {"id": "ex_SK7", "code": "SK7", "name": "Mattluckan", "group": "SK", "age": "11–14 år", "steps": ["Ställ två tjockmattor upprätt med en lucka emellan, en bit framför målområdet. Någon håller i mattorna.", "Spelaren tar fart, satsar och hoppar igenom luckan.", "I luckan vrids kroppen upp så att främre axeln går in först mot målet – kastaxeln bak.", "Skjut när du kommer igenom luckan."], "trains": "att satsa och vrida upp kroppen – sidan mot målet ger vridning och kraft i skottet.", "think": ["Främre axeln först genom luckan.", "Armbågen högt bakom huvudet – inte i mattan."], "easier": "bredare lucka och gå igenom rörelsen utan boll.", "harder": "smalare lucka och hoppskott.", "watch": "att mattorna står stadigt och att någon håller dem.", "source": "utespelare"}, {"id": "ex_SK8", "code": "SK8", "name": "Hög arm över häckar", "group": "EG", "age": "11–14 år", "steps": ["Lägg ut låga häckar före 9-meterslinjen.", "Hoppa jämfota över häckarna med bollen högt – hög arm hela tiden.", "Två steg i sidled och skott över en statisk försvarare vid 9 meter."], "trains": "en hög kastarm hela vägen in i skottet.", "think": ["Armen uppe hela tiden.", "Skjut över försvararen, inte runt."], "easier": "inga häckar – bara sidsteg och skott.", "harder": "högre häckar eller en aktiv försvarare.", "watch": "att armen inte sjunker under hoppen.", "source": "lugi", "origGroup": "SK"}, {"id": "ex_SK9", "code": "SK9", "name": "Skott över matta", "group": "EG", "age": "11–14 år", "steps": ["Kom i en båge och få en passning av tränaren.", "Hög arm med bollen innan skottet.", "Flytta dig i sidled och skjut vid 9 meter över en upprätt matta eller en statisk tränare. Skjut lågt också."], "trains": "hårda skott utifrån över ett försvar – högt och lågt.", "think": ["Bollen högt innan skottet.", "Variera höjden."], "easier": "utan matta.", "harder": "två mattor eller en aktiv försvarare.", "watch": "att skytten varierar höjd och hörn.", "source": "lugi", "origGroup": "SK"}, {"id": "ex_SK10", "code": "SK10", "name": "Slalom med avslut", "group": "EG", "age": "9–14 år", "steps": ["En slalombana med fem markörer och två hjälpspelare.", "Passa hjälpspelaren och spring runt markör 1, få tillbaka bollen och studsa runt markör 2 och 3.", "Passa nästa hjälpspelare, spring runt markör 4, få tillbaka bollen och skjut vid markör 5 mot närmsta hörnet."], "trains": "passningar, studs och skott i högsta fart.", "think": ["Högsta fart – men rätt teknik.", "Svårare: avsluta med axeln först och hög arm förbi pinnar."], "easier": "större avstånd mellan markörerna.", "harder": "tätare markörer och krav på var skottet ska gå.", "watch": "att farten håller hela banan.", "source": "lugi", "origGroup": "SK"}, {"id": "ex_SK11", "code": "SK11", "name": "Skott och målvakt", "group": "EG", "age": "9–14 år", "steps": ["Två led per halvplan. Målvakterna värmer upp först – visa var skotten ska komma.", "Sedan skott från fyra hörn. Efter skottet springer skytten hem och hämtar en boll.", "Byt kö efter varje vända. Släng in en försvarare på vänster- eller högernio."], "trains": "skott i rörelse och målvakternas uppvärmning.", "think": ["Lugna skott under målvaktsuppvärmningen.", "Spring hem direkt efter skottet."], "easier": "inga försvarare.", "harder": "försvarare på båda niorna.", "watch": "att uppvärmningen går före de hårda skotten.", "source": "lugi", "origGroup": "SK"}, {"id": "ex_SK12", "code": "SK12", "name": "Kantavslut mot tränare", "group": "EG", "age": "11–14 år", "steps": ["Tränaren står som första försvarare.", "Tränaren passar kanten och flyttar sig.", "Hinner tränaren fram – gå på insidan. Annars utsidan. Skjut."], "trains": "att läsa försvararen och välja väg i kantavslutet.", "think": ["Titta på försvararen innan du väljer."], "easier": "tränaren står still.", "harder": "tränaren väljer sida sent.", "watch": "att spelaren läser och inte bestämmer sig i förväg.", "source": "lugi", "origGroup": "SK"}, {"id": "ex_SK13", "code": "SK13", "name": "Genombrott", "group": "EG", "age": "11–14 år", "steps": ["Två försvarare står på 15 och 9 meter.", "Gör kullager på den första försvararen, genombrott på den andra, och avsluta.", "Varannan gång från högernio, varannan från vänsternio. Spring till mittlinjen, hämta en boll och byt led."], "trains": "fintar och genombrott i fart.", "think": ["Kom i fart mot försvararen.", "Bestäm dig sent."], "easier": "passiva försvarare.", "harder": "aktiva försvarare.", "watch": "att spelaren går rakt mot mål efter genombrottet.", "source": "lugi", "origGroup": "SK"}, {"id": "ex_HA1", "code": "HA1", "name": "Vägg och tennisboll", "group": "HA", "age": "9–14 år", "steps": ["Stå tre till fyra meter från en vägg.", "Kasta tennisbollen med armbågen över axelhöjd.", "Fånga med en hand. 2 × 15."], "trains": "en hög kastarm med många upprepningar.", "think": ["”Visa armbågen!”", "Peka mot väggen efter kastet."], "easier": "kasta mjukt.", "harder": "byt till den svaga handen.", "watch": "att armbågen inte sjunker under axeln.", "source": "utespelare"}, {"id": "ex_HA2", "code": "HA2", "name": "Knästående kast", "group": "HA", "age": "9–14 år", "steps": ["Ställ dig på ett knä – samma knä som kastarmen i golvet.", "Kasta till en kompis sex till åtta meter bort."], "trains": "överkroppens vridning och armens bana, utan hjälp av benen.", "think": ["Vrid överkroppen, inte bara armen.", "Bollen bakom huvudet."], "easier": "kortare avstånd.", "harder": "längre avstånd.", "watch": "att kastet kommer från vridningen.", "source": "utespelare"}, {"id": "ex_HA3", "code": "HA3", "name": "Över snöret", "group": "HA", "age": "11–14 år", "steps": ["Spänn ett rep i axelhöjd bredvid spelaren.", "Kasta tennisbollen mot en kompis eller vägg.", "Armbågen ska vara över repet i varje kast."], "trains": "en tydlig känsla för var armbågen ska vara.", "think": ["Armbågen över repet – handen ännu högre."], "easier": "långsamma kast.", "harder": "tre steg och kast.", "watch": "att armbågen faktiskt är över repet.", "source": "utespelare"}, {"id": "ex_HA4", "code": "HA4", "name": "Bollen bakom huvudet", "group": "HA", "age": "9–14 år", "steps": ["Börja med bollen bakom huvudet och armbågen högt.", "Kasta mot en ruta på väggen ovanför huvudhöjd."], "trains": "att starta kastet från rätt läge.", "think": ["Armbågen leder, handen kommer sist."], "easier": "närmare väggen.", "harder": "mindre ruta.", "watch": "att bollen inte startar framför ansiktet.", "source": "utespelare"}, {"id": "ex_HA5", "code": "HA5", "name": "Pricka hinken", "group": "HA", "age": "9–12 år", "steps": ["Ställ en hink eller ring sex till åtta meter bort.", "Kasta tennisbollen i en båge ner i hinken."], "trains": "en hög arm och känsla för kraft.", "think": ["Högt utsläpp – bollen ska gå i en båge."], "easier": "större mål.", "harder": "längre bort.", "watch": "att armen är hög även när kastet är mjukt.", "source": "utespelare"}, {"id": "ex_HA6", "code": "HA6", "name": "Långkast med tre steg", "group": "HA", "age": "11–14 år", "steps": ["Tre steg och kasta tennisbollen så långt du kan.", "Fem kast – slå ditt eget rekord."], "trains": "att hela kroppen hjälper till i kastet.", "think": ["Foten först – armen sist.", "Värm upp innan."], "easier": "färre steg.", "harder": "mät och följ upp varje vecka.", "watch": "att ingen kastar fler än fem maxkast.", "source": "utespelare"}, {"id": "ex_HA7", "code": "HA7", "name": "Svaga handen", "group": "HA", "age": "9–14 år", "steps": ["Samma kast som HA1 med den andra handen.", "2 × 10."], "trains": "koordination och en jämnare kropp.", "think": ["Motsatt fot fram – även med svaga handen."], "easier": "kortare avstånd.", "harder": "pricka en ruta.", "watch": "att det är skoj, inte prestation.", "source": "utespelare"}, {"id": "ex_HA8", "code": "HA8", "name": "Väggen", "group": "HA", "age": "9–14 år", "steps": ["Ställ dig med kastarmens sida mot en vägg, ungefär en underarms avstånd bort, med motsatt fot fram.", "Gör kaströrelsen långsamt utan boll – armen får inte slå i väggen.", "Sedan med tennisboll eller mjuk boll: kasta framåt längs väggen till en kompis eller mot ett mål.", "Flytta lite närmare väggen när det går bra. 2 × 10 kast."], "trains": "en hög arm som går över och förbi örat – i stället för ut åt sidan.", "think": ["Armbågen över axelhöjd, som ett L.", "Armen passerar örat – väggen ”bestämmer” vägen."], "easier": "stå längre från väggen och gör rörelsen utan boll.", "harder": "närmare väggen och med tre steg innan kastet.", "watch": "att armen inte svingar ut åt sidan och att ingen slår i väggen.", "source": "utespelare"}, {"id": "ex_LK1", "code": "LK1", "name": "Tio passningar", "group": "LK", "age": "9–14 år", "steps": ["Två lag på en begränsad yta.", "Laget med boll ska klara tio passningar i rad.", "Ingen kontakt – bollen får bara brytas i luften."], "trains": "fånga och passa under lite press.", "think": ["Rör dig så att du blir passningsbar.", "Skålen redo."], "easier": "färre passningar.", "harder": "mindre yta eller bara stämpassning.", "watch": "att alla får bollen.", "source": "utespelare"}, {"id": "ex_LK2", "code": "LK2", "name": "Prickskytte", "group": "LK", "age": "9–12 år", "steps": ["Ställ koner på en bänk.", "Skjut stämskott – vem skjuter ner flest?"], "trains": "precision på ett roligt sätt.", "think": ["Peka dit du siktar."], "easier": "närmare.", "harder": "tennisboll eller svaga handen.", "watch": "att tekniken håller även när det är tävling.", "source": "utespelare"}, {"id": "ex_LK3", "code": "LK3", "name": "Fånga och spring", "group": "LK", "age": "9–12 år", "steps": ["Tränaren kastar bollen upp.", "Spelaren fångar i skålen och springer till en kon.", "Tre steg – sedan studs, och tre steg igen."], "trains": "fånga och stegreglerna.", "think": ["Räkna stegen.", "Studsa – inte dubbelstuds."], "easier": "kortare sträcka.", "harder": "kasta lägre eller snettare.", "watch": "att stegreglerna följs.", "source": "utespelare"}, {"id": "ex_LK4", "code": "LK4", "name": "Koordination med studsande boll", "group": "EG", "age": "9–14 år", "steps": ["Släpp bollen och hinn med medan den studsar:", "a) stå upp – ner på knä – upp igen. b) stå upp – sätt dig – upp igen. c) stå upp – ligg ner – upp igen.", "d) ligg på rygg, kasta upp bollen, rulla ett varv och fånga den."], "trains": "koordination, snabbhet och att alltid ha koll på bollen.", "think": ["Titta på bollen hela tiden."], "easier": "låt bollen studsa två gånger.", "harder": "studsa lägre.", "watch": "att alla hinner fånga – och att det är roligt.", "source": "lugi", "origGroup": "LK"}, {"id": "ex_FS1", "code": "FS1", "name": "Passa framför", "group": "FS", "age": "9–14 år", "steps": ["Två och två springer bredvid varandra längs planen, tre till fyra meter isär.", "Passa framför kompisen så att hen kan fånga utan att bromsa.", "Byt sida på vägen tillbaka."], "trains": "att fånga i fart och att lägga passningen rätt.", "think": ["Händerna framme i springriktningen.", "Passa dit kompisen ska, inte dit hen är."], "easier": "jogga och kort avstånd.", "harder": "full fart och längre avstånd.", "watch": "att ingen behöver bromsa för att fånga.", "source": "utespelare"}, {"id": "ex_FS2", "code": "FS2", "name": "Över axeln", "group": "FS", "age": "11–14 år", "steps": ["En löpare springer längs sidlinjen mot motståndarnas mål.", "En passare från mittlinjen eller målvakten kastar bollen framför löparen.", "Löparen fångar över axeln och skjuter."], "trains": "fas 1 – fånga en lång passning i full fart.", "think": ["Titta över axeln, spring framåt.", "Fånga framför kroppen."], "easier": "kortare passning och lägre fart.", "harder": "en försvarare som jagar bakifrån.", "watch": "att löparen inte saktar ner innan bollen kommer.", "source": "utespelare"}, {"id": "ex_FS3", "code": "FS3", "name": "Målvakten startar", "group": "FS", "age": "11–14 år", "steps": ["Tränaren skjuter ett lätt skott på målvakten.", "När målvakten har bollen springer två kanter direkt.", "Målvakten kastar långt till den kant som är fri."], "trains": "fas 1 från början till slut – räddning, utkast och avslut.", "think": ["Kanterna startar när bollen är vunnen.", "Målvakten tittar upp och kastar i ett steg."], "easier": "kanterna startar från mittlinjen.", "harder": "en försvarare som springer hem.", "watch": "att kanterna startar direkt och inte väntar.", "source": "utespelare"}, {"id": "ex_FS4", "code": "FS4", "name": "Kontringsstafett", "group": "FS", "age": "9–12 år", "steps": ["Två lag i varsin rad vid egen målgård.", "På signal: passa fram till en lagkamrat vid mittlinjen, spring efter och få bollen tillbaka.", "Avsluta med skott. Först till fem mål."], "trains": "fart, passningar i löpning och mycket glädje.", "think": ["Passa framför, inte bakom.", "Stegreglerna gäller även när det går fort."], "easier": "mjuk boll och ingen tidspress.", "harder": "skott med målvakt.", "watch": "att det blir roligt och att alla springer.", "source": "utespelare"}, {"id": "ex_FS5", "code": "FS5", "name": "Två mot en", "group": "FS", "age": "11–14 år", "steps": ["Två anfallare springer mot en försvarare från mittlinjen.", "Passa så att försvararen måste välja.", "Avsluta på den som blir fri."], "trains": "beslut i fart – den vanligaste situationen i fas 1.", "think": ["Gå på försvararen och passa när hen väljer dig.", "Håll avstånd till varandra."], "easier": "försvararen får bara gå.", "harder": "tre mot två.", "watch": "att anfallarna inte springer ihop.", "source": "utespelare"}, {"id": "ex_FS6", "code": "FS6", "name": "Andra vågen", "group": "FS", "age": "13–14 år", "steps": ["Två kanter springer först och möts av två försvarare.", "Kanten passar tillbaka till mittnian som kommer i fart bakifrån.", "Mittnian skjuter eller passar vidare till en nia."], "trains": "fas 2 – att ta emot i fart och gå på målet innan försvaret har ställt upp.", "think": ["Spring hela vägen, även om du inte får bollen först.", "Ta emot och gå direkt."], "easier": "försvarare som bara står.", "harder": "tre försvarare som springer hem.", "watch": "att andra vågen kommer i full fart och inte väntar.", "source": "utespelare"}, {"id": "ex_FS7", "code": "FS7", "name": "Passkarusellen", "group": "FS", "age": "9–14 år", "steps": ["Tre spelare springer längs planen med en boll.", "Bollen ska passas mellan alla tre innan skott – ingen studs.", "Räkna passningarna: hur många hinner ni innan mållinjen?"], "trains": "många snabba passningar och hög rytm – som i Korea.", "think": ["Bollen springer fortare än spelarna.", "Skålen redo hela tiden."], "easier": "jogga och färre passningar.", "harder": "minst sex passningar och ett försvar.", "watch": "att alla får bollen och att ingen dribblar.", "source": "utespelare"}, {"id": "ex_FS8", "code": "FS8", "name": "Kast på punkt", "group": "FS", "age": "9–14 år", "steps": ["Lägg en platt kon på varje kant vid motståndarnas 9-meterslinje, intill sidlinjen. För 9–10 år: vid mittlinjen.", "Tränaren skjuter ett lätt skott på målvakten.", "Kanterna springer direkt mot sin kon.", "Målvakten kastar bollen mot konen, och kanten tajmar löpningen så att hen fångar vid konen – och skjuter."], "trains": "timing mellan målvaktens utkast och kantens löpning – fas 1 som en överenskommelse.", "think": ["Kanten: spring mot punkten, titta över axeln sent.", "Målvakten: ett steg och kasta mot punkten – inte mot löparen."], "easier": "kanten startar från mittlinjen och konen ligger närmare.", "harder": "en försvarare som springer hem, eller två punkter där målvakten väljer.", "watch": "att bollen landar vid konen och att kanten inte behöver bromsa.", "source": "utespelare"}, {"id": "ex_FS9", "code": "FS9", "name": "Polska vågor", "group": "FS", "age": "9–14 år", "steps": ["Tre spelare i bredd vid egen målgård, mitten har bollen.", "Alla springer fram över planen och passar V – M – H – M utan studs.", "Mitten avslutar på mål. Byt plats inför nästa vända."], "trains": "att fånga och passa i full fart – grunden för fas 1 och fas 2.", "think": ["Händerna framme i springriktningen.", "Passa framför, ingen studs."], "easier": "halva planen och jogg.", "harder": "variant 1 två bollar, variant 2 flätan, variant 3 satsning och skott – eller i böljande bredd, eller med retur motströms så att köerna försvinner.", "watch": "att ingen bromsar för att fånga och att bollen inte studsar.", "source": "utespelare"}, {"id": "ex_FS10", "code": "FS10", "name": "Köpenhamn", "group": "FS", "age": "11–14 år", "steps": ["Tre led vid ena kortsidan: vänster, mitt och höger. Målvakter i båda målen.", "Tre spelare startar samtidigt, mitten har bollen. Passa i full fart utan studs.", "Avsluta vid 9 meter.", "Målvakten kastar direkt en ny boll till nästa trio som springer tillbaka mot andra målet."], "trains": "passningar i fart, tajming och omställning – med målvakterna som startpunkt.", "think": ["Blicken framåt mot nästa mottagare.", "Passa i brösthöjd framför, max tre steg."], "easier": "halva planen, och vågen startar i jogg.", "harder": "variant 1 med växel, variant 2 mot försvar eller variant 3 med passningskrav.", "watch": "att bollhållaren inte springer ifrån de andra och att passningarna läggs framför.", "source": "utespelare"}, {"id": "ex_FS11", "code": "FS11", "name": "Köpenhamn med M6", "group": "EG", "age": "11–14 år", "steps": ["Fyra grupper, tre av dem med västar. En grupp anfaller mot en grupp som försvarar, på helplan och utan studs.", "Två mittsexor turas om att springa in från mittplan, så att det blir 4 mot 3 i varje anfall.", "Efter anfallet springer gruppen hem och försvarar mot nästa grupp.", "Anfallet fortsätter även vid frikast. Snor försvaret bollen går de till anfall direkt."], "trains": "passningar i fart, beslut i 4 mot 3 och snabb omställning från anfall till försvar.", "think": ["Ingen studs.", "Spring hem direkt efter anfallet."], "easier": "tre mot tre utan mittsexa.", "harder": "aktiva försvarare som får sno bollen och kontra direkt.", "watch": "att mittsexan kommer in i rätt läge och att laget springer hem direkt.", "source": "lugi", "origGroup": "FS"}, {"id": "ex_FS12", "code": "FS12", "name": "Fas 2 med burpees", "group": "EG", "age": "13–14 år", "steps": ["Tre led på varje sida, bollarna hos mittnian. Alla tre sätter fart samtidigt – M9 i gruppen bakom slår första passningen.", "Avsluta med skott vid 9 meter. Gör burpees i hörnet och jogga tillbaka till ett nytt led.", "Krysset: vid halvplan viker vänsternian in framför M9 och får bollen, och M9 byter plats och blir vänsternia. Sedan viker högernian in och får bollen.", "Turbo: vänsternian sätter full fart, M9 springer ut längs vänstersidan och passar direkt vidare till vänsternian, som viker in och passar till högernian."], "trains": "tempo med kontroll i fas 2 – rätt löpvägar och snabba passningar.", "think": ["Bollkontroll och löpvägar före fart.", "Öka passningstempot när löpvägarna sitter."], "easier": "tre i bredd utan platsbyten.", "harder": "Krysset och sedan Turbo.", "watch": "att löpvägarna är rätt innan farten ökar.", "source": "lugi", "origGroup": "FS"}, {"id": "ex_FS13", "code": "FS13", "name": "Kontringspassningar 2&2 tvärplan", "group": "EG", "age": "11–14 år", "steps": ["Två och två. Den ena springer i en flack båge tvärs över planen.", "Den andra slår en lång passning som når nästan hela vägen fram.", "På vägen tillbaka hinner paret med så många passningar som möjligt – löppassning, parallella fötter och hoppassning."], "trains": "långa passningar till en löpare och att fånga i fart.", "think": ["Passa dit löparen ska vara.", "Fånga utan att bromsa."], "easier": "kortare båge.", "harder": "båge åt båda hållen och passning med fel fot fram.", "watch": "att den långa passningen landar framför löparen.", "source": "lugi", "origGroup": "FS"}, {"id": "ex_FS14", "code": "FS14", "name": "Dubbeljakt", "group": "EG", "age": "11–14 år", "steps": ["Halva gruppen med västar i ena hörnet, andra halvan diagonalt på andra sidan.", "Målvakten kastar ut – första anfallet sker utan jagare.", "Efter avslutet kastar målvakten ut till nästa kontringsspelare, och de förra anfallarna jagar hem."], "trains": "kontring – och att jaga hem direkt efter avslut.", "think": ["Spring hem direkt.", "Kontringsspelaren: titta upp."], "easier": "jagarna startar senare.", "harder": "jagarna får gena valfritt.", "watch": "att jagarna aldrig ger upp.", "source": "lugi", "origGroup": "FS"}, {"id": "ex_FS15", "code": "FS15", "name": "2-anfall – kontring och uppställt anfall", "group": "EG", "age": "11–14 år", "steps": ["Helplan 6 mot 6. Målvakten kastar ut, försvararna står på mittlinjen.", "Anfallet gör först en kontring med snabbt avslut, och sedan ett uppställt anfall.", "Därefter byter lagen. De som just anfallit får inte backa hem längre än mittlinjen när det nya anfallet startar."], "trains": "snabbt avslut, titta upp i fart – och skillnaden mellan kontring och uppställt anfall.", "think": ["Få igång kanterna.", "Våga skjuta utifrån."], "easier": "försvararna börjar längre bort.", "harder": "försvararna får backa hela vägen hem.", "watch": "att kontringen går snabbt och att anfallet ställer upp lugnt efteråt.", "source": "lugi", "origGroup": "FS"}, {"id": "ex_OF1", "code": "OF1", "name": "1 mot 1 jakt", "group": "EG", "age": "11–14 år", "steps": ["Spelare i vänstra och högra hörnet, bollar i mittcirkeln och markörer ute på planen.", "På signal startar två spelare och springer runt markörerna. Först till mittcirkeln tar en boll och anfaller – den andra försvarar.", "1 mot 1 mot mål. Sedan slår båda i en stolpe, sprintar tillbaka och spelar en ny 1 mot 1."], "trains": "snabba fötter och offensivt försvar en mot en.", "think": ["Sno bollen.", "Backa med fötterna och lås skottarmen."], "easier": "försvararen får bara backa.", "harder": "två par samtidigt.", "watch": "att försvararen jobbar med fötterna, inte med kroppen.", "source": "lugi", "origGroup": "OF"}, {"id": "ex_OF2", "code": "OF2", "name": "1 mot 1 i tre zoner", "group": "EG", "age": "11–14 år", "steps": ["Dela planen i tre zoner med en försvarare i varje. Övriga är anfallare med boll.", "Uppvärmning: försvararen rör sig från 6 till 9 meter och tillbaka, anfallaren tvärtom.", "1 mot 1 med avslut. Tränaren vid målet visar vänster eller höger – dit bryter anfallaren igenom.", "Nästa grupp startar direkt – ett avslut var femte sekund."], "trains": "genomslagskraft i anfall – och snedställning i försvar.", "think": ["Försvar: snedställ, rör dig och sikta mot kastarmen."], "easier": "tränaren visar sida tidigt.", "harder": "tränaren visar sida sent.", "watch": "att försvararen snedställer mot kastarmen.", "source": "lugi", "origGroup": "OF"}, {"id": "ex_OF3", "code": "OF3", "name": "Back och halvback mot två anfallare", "group": "EG", "age": "13–14 år", "steps": ["Två parallella led på halvplan. Avgränsa zon 1 och zon 2.", "Anfallarna börjar vid mittlinjen.", "Back och halvback börjar högt upp och backar hem."], "trains": "offensivt försvar två och två.", "think": ["Sno bollen, skär av passningar, backa, lås och täck."], "easier": "anfallarna går.", "harder": "anfallarna får använda kant.", "watch": "att försvararna pratar och tar var sin.", "source": "lugi", "origGroup": "OF"}, {"id": "ex_OF4", "code": "OF4", "name": "Dubbelförsvar med fart", "group": "EG", "age": "11–14 år", "steps": ["Dela helplanen i två delar med koner.", "Två par försvarare står längs ena långsidan.", "Varje anfallande par ska ta sig förbi båda försvarsparen och avsluta."], "trains": "försvar som flyttar mot bollen – två mot en där bollen är.", "think": ["Flytta mot bollen.", "Hjälp kompisen."], "easier": "ett försvarspar.", "harder": "försvaret får kontra direkt vid bollvinst.", "watch": "att försvararna hjälper varandra.", "source": "lugi", "origGroup": "OF"}, {"id": "ex_OF5", "code": "OF5", "name": "Anfalls-försvarsbox", "group": "EG", "age": "11–14 år", "steps": ["Var sin halvplan. En box i taget.", "Spelare 0 passar spelare 1 och rundar en kon. Spelare 1 passar tillbaka till 0, samtidigt som spelare 2 rundar sin kon.", "Anfall mot försvar spelas. Spelare 1 blir ny spelare 2.", "Spelare 0 och 1 springer direkt till mittlinjen och tillbaka till sin kö."], "trains": "snabba beslut i anfall och försvar.", "think": ["Försvararen startar efter konen – kom snabbt i position."], "easier": "lugnt tempo.", "harder": "full fart och tävling.", "watch": "att försvararen kommer före anfallaren.", "source": "lugi", "origGroup": "OF"}, {"id": "ex_OF6", "code": "OF6", "name": "Försvarsteknik och kontring", "group": "EG", "age": "11–14 år", "steps": ["Gå igenom: 1) sno bollen, 2) snedställ och lås, 3) täck passning och skott.", "Kontring på helplan: två statiska anfallare står vid 12 meter på varje planhalva.", "En anfallare och en försvarare åt gången. Anfallaren får passa de statiska (även studspass) men inte studsa själv.", "Försvararen försöker stoppa kontringen."], "trains": "försvarsteknik under fart.", "think": ["Sno bollen först – lås sedan."], "easier": "anfallaren går.", "harder": "två anfallare mot en försvarare.", "watch": "att försvararen använder alla tre teknikerna.", "source": "lugi", "origGroup": "OF"}, {"id": "ex_OF7", "code": "OF7", "name": "3-2-1 mot bollsidan", "group": "EG", "age": "13–14 år", "steps": ["Sex försvarare i 3-2-1. Sex anfallare passar runt, först lugnt.", "När bollen flyttas, flyttar hela försvaret mot bollsidan. Den främsta försvararen stör passningarna.", "Försvaret försöker bryta en passning. Lyckas det: kontra direkt mot andra målet."], "trains": "offensivt försvar som lag.", "think": ["Flytta tillsammans.", "Två mot en där bollen är."], "easier": "anfallet passar långsamt.", "harder": "anfallet får skjuta.", "watch": "att hela försvaret flyttar samtidigt.", "source": "lugi", "origGroup": "OF"}, {"id": "ex_RE1", "code": "RE1", "name": "Spegeln", "group": "RE", "age": "", "steps": ["En ledare – en tränare eller en målvakt – står framför de andra målvakterna, ungefär två meter bort. Alla är i grundställning.", "Ledaren gör ett utfall åt höger eller vänster, utan förvarning, och håller det en sekund.", "De andra följer efter direkt och gör samma utfall, spegelvänt, med blicken på ledaren.", "Alla tar grundställning igen och ledaren gör nästa utfall. Kör 20 sekunder, sedan byte av ledare. Tre omgångar."], "trains": "fotarbete i grundställning, att reagera på en rörelse och att landa i balans i utfallet.", "think": ["Ta utfallet med sidosteg, aldrig korsade fötter.", "Samma höjd hela vägen och händerna uppe.", "Titta på ledarens bröst, inte på fötterna."], "easier": "ledaren gör utfallen långsamt och alltid åt samma håll.", "harder": "ledaren håller en boll i ena handen, och de andra placerar sig mitt på linjen mot bollen.", "watch": "att målvakterna hinner med utan att korsa fötterna och landar i balans i utfallet.", "source": "målvakt"}, {"id": "ex_RE2", "code": "RE2", "name": "Tappa bollen", "group": "RE", "age": "", "steps": ["Målvakten är i grundställning.", "Tränaren står en meter framför och håller en tennisboll i varje hand, i axelhöjd.", "Tränaren släpper en av bollarna utan förvarning.", "Målvakten tar sig fram och fångar bollen innan den studsar en andra gång. Sex försök, sedan byte."], "trains": "reaktion, ett snabbt första steg och att följa bollen med blicken.", "think": ["Titta på båda händerna samtidigt.", "Snabba fötter – ta steget direkt."], "easier": "en boll i taget, och bollen får studsa två gånger.", "harder": "tränaren står längre bort eller släpper bollen lägre.", "watch": "att målvakten startar från grundställning och inte står och väntar på hälarna.", "source": "målvakt"}, {"id": "ex_RE3", "code": "RE3", "name": "Tränarens boll", "group": "RE", "age": "", "steps": ["Tränaren står tre meter framför målvakten med en boll.", "Tränaren håller bollen högt, lågt, till vänster eller till höger.", "Målvakten gör räddningsrörelsen mot bollens position – utan skott – och går tillbaka till grundställning.", "Åtta lägen, sedan byte."], "trains": "att koppla ihop det man ser med rätt räddning.", "think": ["Skjut ifrån med rätt ben – benet längst från bollen.", "Tillbaka i grundställning mellan varje läge."], "easier": "tränaren säger också läget högt.", "harder": "tränaren byter läge snabbare, och avslutar med ett lätt skott.", "watch": "att målvakten flyttar hela kroppen mot bollen, inte bara armen.", "source": "målvakt"}, {"id": "ex_RE4", "code": "RE4", "name": "Färgsignal", "group": "RE", "age": "", "steps": ["Lägg tre eller fyra koner i olika färger runt målet.", "Målvakten är i grundställning mitt i målet.", "Tränaren ropar en färg.", "Målvakten tar sig till rätt kon med sidosteg och räddar ett lätt skott direkt. Sex försök, sedan byte."], "trains": "reaktion på en signal, förflyttning och att vara redo direkt efter.", "think": ["Sidosteg, inte springa.", "Var i grundställning innan skottet kommer."], "easier": "bara två koner, och skottet kommer efter en paus.", "harder": "tränaren ropar två färger i rad.", "watch": "att målvakten hinner stanna och är i balans när skottet kommer.", "source": "målvakt"}, {"id": "ex_RE5", "code": "RE5", "name": "Tennisbollsduell", "group": "RE", "age": "", "steps": ["Gör två små mål, till exempel två vältade bänkar, fem till sex meter isär.", "Två målvakter är placerade i var sitt mål.", "De turas om att kasta en tennisboll mot varandras mål.", "Rädda med händerna eller fötterna. Lek på skoj – först till tio."], "trains": "reaktion, mod och snabba händer.", "think": ["Var i grundställning, även när du kastar.", "Titta på bollen hela vägen."], "easier": "längre avstånd och lösa kast.", "harder": "kortare avstånd eller kast med den svaga handen.", "watch": "att leken är rolig och att ingen kastar hårt mot huvudet.", "source": "målvakt"}, {"id": "ex_RE6", "code": "RE6", "name": "Signalstart", "group": "RE", "age": "", "steps": ["Målvakten ligger på mage i målet.", "På signal reser sig målvakten snabbt till grundställning.", "Tränaren skjuter ett lätt skott så fort målvakten är i balans.", "Fem försök, sedan byte."], "trains": "att snabbt hitta grundställningen – även efter en räddning eller ett fall.", "think": ["Upp snabbt, men stanna i balans innan skottet.", "Händerna uppe direkt."], "easier": "börja på knä i stället för på mage.", "harder": "börja på rygg, eller låt tränaren skjuta lite tidigare.", "watch": "att målvakten är i balans och i grundställning när skottet kommer.", "source": "målvakt"}, {"id": "ex_PO1", "code": "PO1", "name": "Grundställning", "group": "PO", "age": "", "steps": ["Målvakten går in i mål.", "Gå igenom en del i taget: fötterna axelbrett, vikten på framfötterna, knäna lätt böjda, rak rygg och händerna uppe vid huvudet.", "Filma framifrån och från sidan med en mobil.", "Titta på filmen tillsammans och jämför med bilderna i kapitel 1."], "trains": "det startläge som alla räddningar utgår från.", "think": ["Händerna ska synas i ögonvrån.", "Vikten fram – inte på hälarna."], "easier": "ta bara tre punkter: fötter, knän och händer.", "harder": "låt målvakten själv hitta vad som skiljer sig från bilden.", "watch": "en sak att rätta – och en sak som redan sitter bra.", "source": "målvakt"}, {"id": "ex_PO2", "code": "PO2", "name": "Stolpe till stolpe", "group": "PO", "age": "", "steps": ["Målvakten börjar vid ena stolpen i grundställning.", "Hen rör sig med sidosteg längs en halvcirkel framför målet till andra stolpen.", "Först lugnt, sedan på tränarens signal.", "Avsluta med att tränaren skjuter ett lätt skott. Fyra vändor."], "trains": "förflyttning i en båge med rätt höjd och rätt fötter.", "think": ["Små steg, aldrig korsade fötter.", "Samma höjd hela vägen."], "easier": "lägg ut koner som visar halvcirkeln.", "harder": "tränaren ropar ”stopp!” och målvakten ska landa i balans direkt.", "watch": "att målvakten inte går rakt i sidled längs mållinjen.", "source": "målvakt"}, {"id": "ex_PO3", "code": "PO3", "name": "Vinkelkoner", "group": "PO", "age": "", "steps": ["Lägg fem koner i en halvcirkel framför målet, från kant till kant.", "Tränaren står ute på planen och pekar på en kon.", "Målvakten tar sig till konen och placerar sig mitt på linjen mot tränarens bollhand.", "Tränaren skjuter från sin plats. Åtta skott, sedan byte."], "trains": "att hitta rätt placering mot bollen.", "think": ["Naveln mot bollhanden.", "Var i balans när skottet släpps."], "easier": "tränaren pekar och väntar tills målvakten är på rätt plats.", "harder": "tränaren flyttar sig själv i stället för att peka.", "watch": "att målvakten är placerad mot bollhanden och inte mot tränarens kropp.", "source": "målvakt"}, {"id": "ex_PO4", "code": "PO4", "name": "Vinkel först", "group": "PO", "age": "", "steps": ["Tränaren står på olika platser runt målområdet.", "Målvakten tar rätt position och ska vara i balans i en sekund.", "Först då skjuter tränaren.", "Åtta skott, sedan byte."], "trains": "att vara på plats före skottet – agera, inte reagera.", "think": ["Kom på plats, stanna, och var redo.", "Rör dig inte förrän bollen har släppts."], "easier": "tränaren säger var hen ska skjuta ifrån.", "harder": "tränaren väntar kortare tid innan skottet.", "watch": "att målvakten verkligen är i balans innan skottet.", "source": "målvakt"}, {"id": "ex_PO5", "code": "PO5", "name": "Fint och stanna", "group": "PO", "age": "", "steps": ["Tränaren eller en skytt står på nio meter.", "Skytten gör en eller två finter innan skottet.", "Målvakten får inte röra sig förrän bollen har lämnat handen.", "Sex skott, sedan byte."], "trains": "tålamod och att inte gå för tidigt.", "think": ["Titta på bollen, inte på skyttens kropp.", "Behåll grundställningen genom finterna."], "easier": "bara en fint, och tydliga rörelser.", "harder": "skytten väljer själv om hen fintar eller skjuter direkt.", "watch": "att målvakten inte går för tidigt på finten.", "source": "målvakt"}, {"id": "ex_PO6", "code": "PO6", "name": "Markera skott", "group": "PO", "age": "", "steps": ["Tränaren står en halv meter framför målvakten med en boll.", "Tränaren låtsas skjuta mot olika hörn, utan att släppa bollen.", "Målvakten gör räddningsrörelsen med rätt ben och tittar på bollen.", "Åtta lägen, sedan byte."], "trains": "rätt frånskjut och att följa bollen med blicken.", "think": ["Skjut ifrån med benet längst från bollen.", "Blicken på bollen hela tiden."], "easier": "tränaren säger hörnet samtidigt.", "harder": "tränaren byter hörn snabbare.", "watch": "att målvakten skjuter ifrån med rätt ben.", "source": "målvakt"}, {"id": "ex_PO7", "code": "PO7", "name": "Fånga och passa tillbaka", "group": "PO", "age": "", "steps": ["Tränaren står fyra till fem meter framför målvakten.", "Tränaren passar bollen nära kroppen i olika höjder.", "Målvakten fångar efter ett korrekt utfall, passar tillbaka och går tillbaka till grundställning.", "Tio passningar, sedan byte."], "trains": "utfallet och att hinna tillbaka mellan bollarna.", "think": ["Foten pekar dit du ska.", "Tillbaka i grundställning före nästa boll."], "easier": "bara passningar mitt på kroppen.", "harder": "passningar varannan sida i högre tempo.", "watch": "att målvakten hinner tillbaka till grundställning före nästa boll.", "source": "målvakt"}, {"id": "ex_ST1", "code": "ST1", "name": "Knäböj", "group": "ST", "age": "", "steps": ["Stå med fötterna axelbrett.", "Böj knäna och sätt dig bakåt som på en stol.", "Res dig upp igen. Två omgångar om tolv."], "trains": "styrka i benen – grunden för frånskjutet.", "think": ["Hälarna kvar i golvet.", "Knäna i samma riktning som tårna."], "easier": "böj inte lika djupt.", "harder": "gå ner långsamt, tre sekunder neråt.", "watch": "att knäna inte faller inåt.", "source": "målvakt"}, {"id": "ex_ST2", "code": "ST2", "name": "Utfall bakåt", "group": "ST", "age": "", "steps": ["Stå i grundställning.", "Ta ett långt steg bakåt och sänk det bakre knät mot golvet.", "Tryck tillbaka till start. Åtta per ben, två omgångar."], "trains": "benstyrka och balans.", "think": ["Foten pekar dit du ska.", "Rak rygg."], "easier": "kortare steg och inte lika djupt.", "harder": "utfall i sidled.", "watch": "att främre knät inte går inåt.", "source": "målvakt"}, {"id": "ex_ST3", "code": "ST3", "name": "Armhävningar", "group": "ST", "age": "", "steps": ["Händerna i golvet, lite bredare än axlarna.", "Håll kroppen rak från huvud till fötter.", "Sänk bröstet mot golvet och tryck upp. Två omgångar om åtta."], "trains": "styrka i armar och bål – bra för utkast och för att skydda armbågarna.", "think": ["Rak kropp, ingen svank.", "Armbågarna lite bakåt, inte rakt ut."], "easier": "på knäna eller mot en bänk.", "harder": "klappa händerna i luften.", "watch": "att kroppen är rak hela vägen.", "source": "målvakt"}, {"id": "ex_ST4", "code": "ST4", "name": "Planka och sidoplanka", "group": "ST", "age": "", "steps": ["Stöd på underarmarna och tårna.", "Håll kroppen rak från huvud till häl.", "Byt till sidoplanka på en underarm. Två gånger 20 sekunder per läge."], "trains": "bålstyrka – den håller ihop kroppen i räddningarna.", "think": ["Spänn magen.", "Andas lugnt."], "easier": "på knäna.", "harder": "öka till 40 sekunder.", "watch": "att höften varken sjunker eller åker upp.", "source": "målvakt"}, {"id": "ex_ST5", "code": "ST5", "name": "Sidohopp", "group": "ST", "age": "", "steps": ["Stå bredvid en linje.", "Hoppa i sidled över linjen.", "Landa mjukt och frys landningen i två sekunder. Sex per sida, två omgångar."], "trains": "explosivitet i sidled och mjuka landningar.", "think": ["Landa på framfoten.", "Knäna över tårna."], "easier": "små hopp utan att frysa landningen.", "harder": "hoppa över en låg kon.", "watch": "att landningen är mjuk och stabil.", "source": "målvakt"}, {"id": "ex_ST6", "code": "ST6", "name": "Cossack", "group": "ST", "age": "", "steps": ["Stå brett.", "Sjunk ner på ena benet med det andra rakt ut åt sidan.", "Tryck tillbaka och byt sida. Fem per sida, två omgångar."], "trains": "styrka och rörlighet i höfter och ljumskar – för glid och låga räddningar.", "think": ["Foten pekar dit du ska.", "Hälen kvar i golvet."], "easier": "gå inte lika djupt, och håll i en vägg.", "harder": "gå djupare och långsammare.", "watch": "att knät på det böjda benet följer tårna.", "source": "målvakt"}, {"id": "ex_UK1", "code": "UK1", "name": "Utkast mot kon", "group": "UK", "age": "", "steps": ["Ställ en kon eller en ring 15–20 meter bort.", "Målvakten är i målområdet med bollar.", "Kasta mot konen. Fem kast, sedan andra sidan av planen."], "trains": "precision i utkasten – målvakten startar anfallet.", "think": ["Kliv in i kastet.", "Följ med armen hela vägen."], "easier": "kortare avstånd.", "harder": "konen flyttas mellan kasten.", "watch": "att kastet är rakt och inte för högt.", "source": "målvakt"}, {"id": "ex_UK2", "code": "UK2", "name": "Rädda och kasta", "group": "UK", "age": "", "steps": ["Tränaren skjuter ett lätt skott.", "Målvakten räddar och kastar direkt till en medspelare som springer i kontring.", "Fem gånger, sedan byte."], "trains": "snabb omställning från räddning till anfall.", "think": ["Titta upp direkt efter räddningen.", "Kasta framför medspelaren, inte på hen."], "easier": "medspelaren står still.", "harder": "medspelaren springer längre ut.", "watch": "att målvakten tittar upp innan hen kastar.", "source": "målvakt"}, {"id": "ex_SF1", "code": "SF1", "name": "Straffrutin", "group": "SF", "age": "", "steps": ["Bestäm en egen rutin, till exempel startplats, andas ut och händerna upp.", "Gör samma rutin före varje straff.", "Fem straffar per pass."], "trains": "trygghet och fokus i straffsituationer.", "think": ["Samma rutin varje gång.", "Titta på bollen, inte på skyttens ansikte."], "easier": "lösa straffar.", "harder": "skytten väljer fritt.", "watch": "att målvakten gör samma rutin varje gång.", "source": "målvakt"}, {"id": "ex_SF2", "code": "SF2", "name": "Straffduell", "group": "SF", "age": "", "steps": ["Målvakter mot skyttar.", "Fem straffar var.", "Flest räddningar vinner – på skoj."], "trains": "straffar under lite press.", "think": ["Din rutin först.", "Var i balans tills bollen släpps."], "easier": "skyttarna skjuter från längre avstånd.", "harder": "skyttarna får finta.", "watch": "att stämningen är rolig och att alla hejar.", "source": "målvakt"}, {"id": "ex_BAS1", "code": "BAS1", "name": "FYS", "group": "BAS", "age": "", "steps": ["Fysträningen planeras och leds av fysansvariga."], "trains": "", "think": [], "easier": "", "harder": "", "watch": "", "source": "bas", "defaultMin": 30}, {"id": "ex_BAS2", "code": "BAS2", "name": "Dans", "group": "BAS", "age": "", "steps": ["Uppvärmning med dans, som leds av ledarna."], "trains": "", "think": [], "easier": "", "harder": "", "watch": "", "source": "bas", "defaultMin": 10}, {"id": "ex_BAS3", "code": "BAS3", "name": "Matchspel", "group": "BAS", "age": "", "steps": ["Spel på helplan. Tränaren blåser av ibland och visar en situation."], "trains": "", "think": [], "easier": "", "harder": "", "watch": "", "source": "bas", "defaultMin": 30}, {"id": "ex_BAS4", "code": "BAS4", "name": "Vattenpaus", "group": "BAS", "age": "", "steps": ["Vila och vatten."], "trains": "", "think": [], "easier": "", "harder": "", "watch": "", "source": "bas", "defaultMin": 5}, {"id": "ex_BAS5", "code": "BAS5", "name": "Målvaktsträning med målvaktstränaren", "group": "BAS", "age": "", "steps": ["Målvakterna tränar separat med målvaktstränaren."], "trains": "", "think": [], "easier": "", "harder": "", "watch": "", "source": "bas", "defaultMin": 20}, {"id": "ex_BAS6", "code": "BAS6", "name": "Genomgång", "group": "BAS", "age": "", "steps": ["Samling och genomgång av passet."], "trains": "", "think": [], "easier": "", "harder": "", "watch": "", "source": "bas", "defaultMin": 5}];
@@ -291,7 +338,7 @@ const GROUPS = {
   BAS:{n:"Bas",c:"#98989f"}, EG:{n:"Egna övningar",c:"#ff9f0a"}
 };
 const CHIPS = [["Alla",null],["FP",["FP"]],["SK",["SK"]],["HA",["HA"]],["FS",["FS"]],["OF",["OF"]],["LK",["LK"]],["Målvakt",["RE","PO","ST","UK","SF"]],["Bas",["BAS"]],["Egna",["EG"]]];
-const APP_VERSION = '2.7';
+const APP_VERSION = '2.8';
 const KEY = "handbollssviten.practiceplanner.v1", OLDKEY = "handbollssviten.passplaneraren.v1";
 const PPM = 8, SNAP = 5;
 const $ = s => document.querySelector(s);
@@ -303,8 +350,7 @@ let filter = null, query = "";
 
 function load(){
   try{ const raw = localStorage.getItem(KEY) || localStorage.getItem(OLDKEY); if(raw){ const d = JSON.parse(raw); if(d && d.sessions) return d; } }catch(e){}
-  const demo = demoSession();
-  return {own:[], sessions:[demo], groups:[], seasons:[], current:demo.id, view:"over"};
+  return {own:[], sessions:[], groups:[], seasons:[], view:"over"};
 }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ toast("Kunde inte spara i webbläsaren – exportera passet för säkerhets skull."); } }
 function applyTheme(){
@@ -325,21 +371,57 @@ function bank(){ return BUILTIN.concat(S.own); }
 function exById(id){ return bank().find(e => e.id === id); }
 function sess(){ return S.sessions.find(s => s.id === S.current) || S.sessions[0]; }
 function color(g){ return (GROUPS[g] || GROUPS.EG).c; }
-function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 2200); }
-
-function demoSession(){
-  const t1 = rid("trk"), t2 = rid("trk");
-  return {id:rid("ses"), name:"Victoria tis – nr 1", date:"", venue:"Victoria tis", lengthMin:90, levelSplit:true, doubleCourt:true,
-    tracks:[{id:t1,name:"Nivå 1–2",court:"A",groupId:null},{id:t2,name:"Nivå 2–3",court:"B",groupId:null}],
-    blocks:[
-      {id:rid("blk"),exerciseId:"ex_BAS1",trackId:"all",startMin:0,durMin:30},
-      {id:rid("blk"),exerciseId:"ex_FP7",trackId:"all",startMin:30,durMin:10},
-      {id:rid("blk"),exerciseId:"ex_FS9",trackId:t1,startMin:40,durMin:15},
-      {id:rid("blk"),exerciseId:"ex_OF1",trackId:t1,startMin:55,durMin:20},
-      {id:rid("blk"),exerciseId:"ex_FS8",trackId:t1,startMin:75,durMin:15},
-      {id:rid("blk"),exerciseId:"ex_FS11",trackId:t2,startMin:40,durMin:25},
-      {id:rid("blk"),exerciseId:"ex_OF4",trackId:t2,startMin:65,durMin:25}
-    ]};
+// Besked nederst. Med act (t.ex. {label:"Ångra", fn}) får beskedet en knapp och ligger kvar längre.
+function toast(t, act){
+  const el = $("#toast"); el.textContent = t; el.classList.toggle("act", !!act);
+  if(act){ const b = document.createElement("button"); b.textContent = act.label; b.onclick = () => { el.classList.remove("show", "act"); act.fn(); }; el.appendChild(b); }
+  el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show", "act"), act ? 8000 : 2600);
+}
+/* Dialoger: rubriken blir dialogens namn, markören ställs i första fältet, Enter i ett fält sparar (primärknappen),
+   Esc stänger och Tab stannar i dialogen (det sköter <dialog> med showModal). */
+function openDlg(d){
+  const h = d.querySelector("h3"); if(h) d.setAttribute("aria-label", h.textContent.trim());
+  if(!d.open) d.showModal();
+  const f = d.querySelector(".form input:not([type=checkbox]),.form select,.form textarea") || d.querySelector(".btn.primary");
+  if(f){ f.focus(); if(f.select && f.type !== "date" && f.type !== "time" && f.type !== "number") f.select(); }
+}
+document.addEventListener("keydown", e => {
+  if(e.key !== "Enter" || e.isComposing) return;
+  const d = e.target.closest && e.target.closest("dialog[open]"); if(!d) return;
+  if(e.target.tagName === "INPUT" || e.target.tagName === "SELECT"){ const b = d.querySelector(".btn.primary"); if(b){ e.preventDefault(); b.click(); } }
+});
+function fieldErr(inp, msg){
+  let el = inp.parentNode.querySelector(".err"); if(!el){ el = document.createElement("div"); el.className = "err"; el.setAttribute("role", "alert"); inp.insertAdjacentElement("afterend", el); }
+  el.textContent = msg; inp.setAttribute("aria-invalid", "true"); inp.focus();
+  inp.addEventListener("input", () => { el.remove(); inp.removeAttribute("aria-invalid"); }, {once:true});
+}
+// Appens egen fråga i stället för webbläsarens confirm och prompt. Ger true/false, eller texten/null när o.input finns.
+function ask(o){
+  return new Promise(res => {
+    const d = $("#dlgAsk"), inp = o.input != null; let done = false;
+    d.innerHTML = `<div class="dlg-h"><h3>${esc(o.title)}</h3></div><div class="dlg-b form">${o.text ? `<p style="margin:0 0 6px;white-space:pre-line">${esc(o.text)}</p>` : ""}
+      ${inp ? `<label for="askIn">${esc(o.label || "")}</label><input id="askIn" maxlength="${o.max || 120}" value="${esc(o.input)}">` : ""}</div>
+      <div class="dlg-f"><span class="spacer"></span><button class="btn" id="askNo">${esc(o.cancel || "Avbryt")}</button><button class="btn ${o.danger ? "danger" : "primary"}" id="askOk">${esc(o.ok || "OK")}</button></div>`;
+    const fin = v => { if(done) return; done = true; d.onclose = null; if(d.open) d.close(); res(v); };
+    $("#askNo").onclick = () => fin(inp ? null : false);
+    $("#askOk").onclick = () => fin(inp ? $("#askIn").value : true);
+    d.onclose = () => fin(inp ? null : false);
+    openDlg(d); if(!inp) $(o.danger ? "#askNo" : "#askOk").focus();
+  });
+}
+// Klockslag när passet har en starttid (s.time, "TT:MM"), annars minuter från noll.
+function startOf(s){ const m = /^(\d{1,2}):(\d{2})$/.exec((s && s.time) || ""); return m ? +m[1] * 60 + +m[2] : null; }
+function clk(s, min){ const t = startOf(s); if(t == null) return String(min); const x = (((t + min) % 1440) + 1440) % 1440; return String(Math.floor(x / 60)).padStart(2, "0") + ":" + String(x % 60).padStart(2, "0"); }
+function rangeTxt(s, b){ return `${clk(s, b.startMin)}–${clk(s, b.startMin + b.durMin)}`; }
+function l1Txt(s, b, label){ return `${label}: ${b.durMin} min · ${rangeTxt(s, b)}`; }
+// Senaste backup: tidpunkten ligger utanför appens data (följer inte med i exporten).
+const BKEY = "handbollssviten.practiceplanner.backup";
+function renderBackupInfo(){
+  let t = 0; try{ t = +localStorage.getItem(BKEY) || 0; }catch(e){}
+  const el = $("#bkInfo"); if(!el) return;
+  if(!t){ el.textContent = "Senaste backup: aldrig"; return; }
+  const d = new Date(t), p = n => String(n).padStart(2, "0");
+  el.textContent = `Senaste backup: ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
 }
 
 /* ---------- bank ---------- */
@@ -364,30 +446,27 @@ function renderBank(){
   for(const e of list){
     const sec = e.group === "EG" ? (e.source === "lugi" ? "Egna – från våra pass" : "Egna – skapade här") : (GROUPS[e.group]||GROUPS.EG).n;
     if(sec !== last){ html += `<div class="bank-sec">${esc(sec)}</div>`; last = sec; }
-    html += `<div class="ex" draggable="true" tabindex="0" data-id="${e.id}" style="--c:${color(e.group)}" title="Dra in i passet – Enter lägger till sist">
+    html += `<div class="ex" draggable="true" tabindex="0" role="button" aria-label="${esc(e.code + " " + e.name)}, visa förklaringen" data-id="${e.id}" style="--c:${color(e.group)}">
       <div class="stripe"></div><div class="body"><span class="code">${esc(e.code)}</span><span class="name">${esc(e.name)}</span>
-      <div class="meta">${esc([e.age || (e.source === "målvakt" ? "Målvakt" : ""), e.defaultMin ? e.defaultMin + " min" : ""].filter(Boolean).join(", "))}</div></div><button class="addb" tabindex="-1" aria-label="Lägg till ${esc(e.name)} i passet">+</button></div>`;
+      <div class="meta">${esc([e.age || (e.source === "målvakt" ? "Målvakt" : ""), e.defaultMin ? e.defaultMin + " min" : ""].filter(Boolean).join(", "))}</div></div><button class="addb" tabindex="-1" title="Lägg till sist i passet" aria-label="Lägg till ${esc(e.name)} i passet">+</button></div>`;
   }
   $("#bankList").innerHTML = html || `<div class="hint">Inga övningar matchar sökningen.</div>`;
 }
 $("#bankList").addEventListener("dragstart", e => { const c = e.target.closest(".ex"); if(c){ e.dataTransfer.setData("text/plain", c.dataset.id); e.dataTransfer.effectAllowed = "copy"; } });
-function addToFirstTrack(id){ const s = sess(), t = targetTrack(s, exById(id)); addBlock(id, t.id, freeStart(s, t.id)); }
-const touchish = () => matchMedia("(max-width:980px),(hover:none)").matches;
+function addToFirstTrack(id, all){ const s = sess(); if(!s){ toast("Öppna eller skapa ett pass först."); return; } const t = targetTrack(s, exById(id)); addBlock(id, all ? "all" : t.id, all ? Math.max(0, ...s.blocks.map(b => b.startMin + b.durMin)) : freeStart(s, t.id)); }
 $("#bankList").addEventListener("click", e => {
   const c = e.target.closest(".ex"); if(!c) return;
   if(e.target.closest(".addb")){ addToFirstTrack(c.dataset.id); return; }
-  if(touchish()) showExercise(c.dataset.id);
+  showExercise(c.dataset.id, true);
 });
 const setBank = on => { $("#planView").classList.toggle("bank-open", on); };
 $("#bankToggle").onclick = () => setBank(true);
 $("#bankBack").onclick = $("#bankClose").onclick = () => setBank(false);
 document.addEventListener("keydown", e => { if(e.key === "Escape") setBank(false); });
 $("#moreBtn").onclick = () => { const n = $("#sideNav"), on = !n.classList.contains("more-open"); n.classList.toggle("more-open", on); $("#moreBtn").setAttribute("aria-expanded", on); $("#moreBtn").textContent = on ? "Mer ▴" : "Mer ▾"; };
-$("#bankList").addEventListener("dblclick", e => { const c = e.target.closest(".ex"); if(c) showExercise(c.dataset.id); });
 $("#bankList").addEventListener("keydown", e => {
-  const c = e.target.closest(".ex"); if(!c) return;
-  if(e.key === "Enter") addToFirstTrack(c.dataset.id);
-  if(e.key === " "){ e.preventDefault(); showExercise(c.dataset.id); }
+  const c = e.target.closest(".ex"); if(!c || e.target !== c) return;
+  if(e.key === "Enter" || e.key === " "){ e.preventDefault(); showExercise(c.dataset.id, true); }
 });
 
 /* ---------- plan ---------- */
@@ -425,37 +504,39 @@ $("#sessSel").addEventListener("change", e => { S.current = e.target.value; S.vi
 function render(){
   renderSessSel();
   const s = sess();
-  if(undoStack.length && (!s || undoStack[undoStack.length - 1].sid !== s.id)) undoStack.length = 0;   // ångra gäller bara det pass som visas
-  if(!s){ $("#planHead").innerHTML = ""; $("#scroll").innerHTML = `<div class="empty">Inga pass ännu. Klicka på <b>Nytt pass</b> för att börja.</div>`; return; }
-  const parts = [s.venue, s.date, s.lengthMin + " min", s.levelSplit ? "nivåindelat" : "", s.doubleCourt ? "dubbelplan" : "", gkTrack(s) ? "målvaktsspår" : ""].filter(Boolean);
+  if(undoStack.length && !undoStack[undoStack.length - 1].del && (!s || undoStack[undoStack.length - 1].sid !== s.id)) undoStack.length = 0;   // ångra gäller bara det pass som visas (och ett borttaget pass)
+  if(!s){ $("#planHead").innerHTML = undoStack.length ? `<span class="spacer"></span><button class="btn" id="undoBtn">↩ Ångra</button>` : ""; if($("#undoBtn")) $("#undoBtn").onclick = undo;
+    $("#scroll").innerHTML = `<div class="empty">Inga pass ännu. Välj <b>Planera nästa träning</b> i menyn, eller en träning i <b>Översikt</b>.</div>`; return; }
+  const parts = [s.venue, s.date, startOf(s) != null ? "kl. " + clk(s, 0) : "", s.lengthMin + " min", s.levelSplit ? "nivåindelat" : "", s.doubleCourt ? "dubbelplan" : "", gkTrack(s) ? "målvaktsspår" : ""].filter(Boolean);
   $("#planHead").innerHTML = `<h1>${esc(s.name)}</h1><span class="sub">${esc(parts.join(", "))}</span>
-    <span class="spacer"></span><button class="btn" id="undoBtn" title="Ångra senaste ändringen av övningarna (Ctrl+Z)"${undoStack.length ? "" : " disabled"}>↩ Ångra</button><button class="btn" id="editSess">Ändra passet</button><button class="btn danger" id="delSess">Ta bort passet</button>
-    <div class="hint" style="flex-basis:100%">Dra in övningar från banken. Dra i nederkanten för att förlänga. Klicka på en övning för hela förklaringen. Håll <b>Alt</b> när du släpper för att lägga övningen över alla spår.${matchMedia("(pointer:coarse)").matches ? " På pekskärm: håll kvar fingret på en övning för att flytta den, eller på nederkanten för att ändra längden." : ""}</div>`;
+    <span class="spacer"></span><button class="btn" id="undoBtn" title="Ångra senaste ändringen av övningarna (Ctrl+Z)"${undoStack.length ? "" : " disabled"}>↩ Ångra</button><button class="btn" id="editSess">Ändra passet</button>
+    <div class="hint" style="flex-basis:100%">${matchMedia("(pointer:coarse)").matches ? "Plus lägger övningen sist i passet. Tryck på en övning för förklaringen och för att ändra längden. Håll kvar fingret på en övning för att flytta den." : "Plus lägger övningen sist i passet, eller dra in den. Klicka på en övning för förklaringen. Dra i nederkanten för att ändra längden."}</div>`;
   $("#undoBtn").onclick = undo;
   $("#editSess").onclick = () => openSessDialog(s);
-  $("#delSess").onclick = () => { if(confirm(`Ta bort ${s.name}?`)){ S.sessions = S.sessions.filter(x => x.id !== s.id); S.current = S.sessions[0]?.id; save(); render(); } };
 
-  const H = s.lengthMin * PPM + 40;
+  const lastEnd = Math.max(0, ...s.blocks.map(b => b.startMin + b.durMin));
+  const H = Math.max(s.lengthMin, lastEnd) * PPM + 40;
   const nums = numberMap(s), bad = conflicts(s);
   const cols = `46px repeat(${s.tracks.length}, minmax(220px,1fr))`;
   let html = `<div class="grid" style="grid-template-columns:${cols}">`;
   html += `<div></div>` + s.tracks.map(t => {
-    const u = usedMin(s, t.id), over = u > s.lengthMin;
+    const u = usedMin(s, t.id), tooMuch = Math.max(u, freeStart(s, t.id)) - s.lengthMin, over = tooMuch > 0;
     const gk = t.kind === "gk", gopts = `<option value="">Ingen grupp kopplad</option>` + S.groups.map(g => `<option value="${g.id}" ${g.id === t.groupId ? "selected" : ""}>${esc(g.name)} (${(g.playerIds||[]).length} spelare)</option>`).join("");
-    return `<div class="track-h ${gk ? "gk" : ""}"><span class="t">${esc(t.name)}</span>${gk ? `<span class="gkb">Målvaktsspår</span>` : (s.doubleCourt ? `<span class="court">Plan ${esc(t.court)}</span>` : "")}
-      <div class="used ${over ? "over" : ""}">${u} av ${s.lengthMin} min planerade${over ? " – för långt" : ""}</div>
+    return `<div class="track-h ${gk ? "gk" : ""} ${S.groups.length && !gk ? "has-sel" : ""}"><span class="t">${esc(t.name)}</span>${gk ? `<span class="gkb">Målvaktsspår</span>` : (s.doubleCourt ? `<span class="court">Plan ${esc(t.court)}</span>` : "")}
+      <div class="used ${over ? "toolong" : ""}">${u} av ${s.lengthMin} min${over ? ` – ${tooMuch} min för långt` : " planerade"}</div>
       ${S.groups.length && !gk ? `<select data-track="${t.id}" aria-label="Koppla träningsgrupp">${gopts}</select>` : ""}</div>`;
   }).join("");
   let ticks = "";
-  for(let m = 0; m <= s.lengthMin; m += 10) ticks += `<div class="tick" style="top:${m*PPM}px">${m}</div>`;
+  for(let m = 0; m <= Math.max(s.lengthMin, lastEnd); m += 10) ticks += `<div class="tick" style="top:${m*PPM}px">${clk(s, m)}</div>`;
   html += `<div class="ruler" style="height:${H}px">${ticks}</div>`;
   for(const t of s.tracks){
-    html += `<div class="track ${t.kind === "gk" ? "gk" : ""}" data-track="${t.id}" style="height:${H}px"><div class="lines"></div><div class="end" style="top:${s.lengthMin*PPM}px"></div>`;
+    html += `<div class="track ${t.kind === "gk" ? "gk" : ""}" data-track="${t.id}" style="height:${H}px"><div class="lines"></div><div class="late-zone" style="top:${s.lengthMin*PPM}px"></div><div class="end" style="top:${s.lengthMin*PPM}px"></div>`;
     for(const b of s.blocks.filter(b => b.trackId === t.id)) html += blkHTML(b, nums, bad);
     html += `</div>`;
   }
   html += `</div>`;
-  $("#scroll").innerHTML = html;
+  $("#scroll").innerHTML = copyBoxHTML(s) + html;
+  bindCopyBox(s);
   // all-track blocks overlay
   const grid = $("#scroll .grid"), firstTrack = grid.querySelector(".track");
   if(firstTrack){
@@ -471,11 +552,40 @@ function render(){
     const t = s.tracks.find(x => x.id === sel.dataset.track); t.groupId = sel.value || null; save();
   });
 }
+// "Utgå från förra passet": visas när passet är tomt och det finns ett pass med övningar att utgå från.
+function copySources(s){ return S.sessions.filter(x => x.id !== s.id && x.blocks.length).sort((a,b) => (b.date || "").localeCompare(a.date || "")); }
+function prevSession(s){
+  const c = copySources(s).filter(x => x.date && (!s.date || x.date < s.date));
+  return (s.dayId && c.find(x => x.dayId === s.dayId)) || c[0] || null;
+}
+function copyBoxHTML(s){
+  if(s.blocks.length) return "";
+  const src = copySources(s); if(!src.length) return "";
+  const pv = prevSession(s);
+  return `<div class="copybox"><span>Passet är tomt.</span>${pv ? `<button class="btn primary" id="copyPrev">Utgå från förra passet<span style="font-weight:400"> – ${esc(pv.name)}${pv.date ? ", " + esc(pv.date) : ""}</span></button>` : ""}
+    <select id="copySel" aria-label="Utgå från ett annat pass"><option value="">${pv ? "eller ett annat pass …" : "Utgå från ett pass …"}</option>${src.map(x => `<option value="${x.id}">${esc(x.name)}${x.date ? " – " + esc(x.date) : ""}</option>`).join("")}</select></div>`;
+}
+function bindCopyBox(s){
+  const pv = prevSession(s);
+  if($("#copyPrev")) $("#copyPrev").onclick = () => copyFrom(pv, s);
+  if($("#copySel")) $("#copySel").onchange = e => { const x = S.sessions.find(y => y.id === e.target.value); if(x) copyFrom(x, s); };
+}
+// Kopierar övningarna (nya id:n). Spåren i det nya passet behålls: nivåspår paras ihop i ordning, målvaktsspår med målvaktsspår.
+function copyFrom(src, dst){
+  if(!src || !dst) return;
+  pushUndo(dst);
+  const sf = fieldTracks(src), df = fieldTracks(dst), sg = gkTrack(src), dg = gkTrack(dst), first = (df[0] || dst.tracks[0]).id, map = {all:"all"};
+  sf.forEach((t,i) => map[t.id] = (df[i] || df[0] || dst.tracks[0]).id);
+  if(sg) map[sg.id] = dg ? dg.id : first;
+  dst.blocks = src.blocks.map(b => ({id:rid("blk"), exerciseId:b.exerciseId, trackId:map[b.trackId] || first, startMin:b.startMin, durMin:b.durMin}));
+  save(); render(); toast(`Övningarna från ${src.name} är inlagda`, {label:"Ångra", fn:undo});
+}
 function blkHTML(b, nums, bad, all){
   const e = exById(b.exerciseId) || {code:"?", name:"Okänd övning", group:"EG"};
-  return `<div class="blk ${all ? "all" : ""} ${bad.has(b.id) ? "krock" : ""}" data-blk="${b.id}" tabindex="0"
+  const s = sess(), late = b.startMin + b.durMin > s.lengthMin;
+  return `<div class="blk ${all ? "all" : ""} ${bad.has(b.id) ? "krock" : ""} ${late ? "late" : ""} ${b.durMin >= 15 ? "tall" : ""}" data-blk="${b.id}" tabindex="0"
     style="--c:${color(e.group)};top:${b.startMin*PPM}px;height:${b.durMin*PPM - 2}px">
-    <div class="l1">Övning ${nums[b.id] || "–"}: ${b.durMin} min · ${b.startMin}–${b.startMin + b.durMin}${all ? " · alla spår" : ""}</div>
+    <div class="l1">${l1Txt(s, b, "Övning " + (nums[b.id] || "–"))}${all ? " · alla spår" : ""}${late ? " · efter passets slut" : ""}</div>
     <div class="l2"><span class="code">${esc(e.code)}</span>${esc(e.name)}</div><div class="rz" data-rz="1" aria-hidden="true"></div></div>`;
 }
 
@@ -504,16 +614,27 @@ function addBlock(exId, trackId, start){
 
 /* ångra: bara i minnet, ändrar inte det som sparas. En post är passets övningar före en ändring. */
 const undoStack = [];
-function pushUndo(s, snap){ undoStack.push({sid:s.id, blocks:snap || JSON.stringify(s.blocks)}); if(undoStack.length > 30) undoStack.shift(); }
+function pushUndo(s, snap){ if(undoStack.length && undoStack[undoStack.length - 1].del) undoStack.length = 0;
+  undoStack.push({sid:s.id, blocks:snap || JSON.stringify(s.blocks)}); if(undoStack.length > 30) undoStack.shift(); }
+// Ett borttaget pass kan läggas tillbaka: posten {del, idx} är hela passet och var det låg.
+function removeSession(s){
+  const idx = S.sessions.indexOf(s); if(idx < 0) return;
+  undoStack.length = 0; undoStack.push({del:JSON.stringify(s), idx});
+  S.sessions.splice(idx, 1); if(S.current === s.id) S.current = S.sessions[0]?.id;
+  S.view = "over"; save(); show(); toast(`${s.name} är borttaget`, {label:"Ångra", fn:undo});
+}
 function undo(){
   const s = sess(), u = undoStack[undoStack.length - 1];
-  if(!s || !u || u.sid !== s.id || document.querySelector("dialog[open]")) return;
+  if(!u || document.querySelector("dialog[open]")) return;
+  if(u.del){ undoStack.pop(); const o = JSON.parse(u.del); S.sessions.splice(Math.min(u.idx, S.sessions.length), 0, o); S.current = o.id; S.view = "plan"; save(); show(); toast("Passet är tillbaka"); return; }
+  if(!s || u.sid !== s.id) return;
   undoStack.pop(); s.blocks = JSON.parse(u.blocks); save(); render(); toast("Ändringen är ångrad");
 }
 document.addEventListener("keydown", e => {
   if((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "z"){
-    if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable || $("#planView").hidden) return;
-    if(undoStack.length){ e.preventDefault(); undo(); }
+    if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
+    const top = undoStack[undoStack.length - 1];
+    if(top && (top.del || !$("#planView").hidden)){ e.preventDefault(); undo(); }
   }
 });
 
@@ -556,17 +677,17 @@ $("#scroll").addEventListener("pointermove", e => {
   if(drag.mode === "rz"){
     drag.b.durMin = Math.max(SNAP, Math.min(drag.dur + step, s.lengthMin - drag.b.startMin + 60));
     drag.el.style.height = drag.b.durMin * PPM - 2 + "px";
-    drag.el.querySelector(".l1").textContent = `${drag.label}: ${drag.b.durMin} min · ${drag.b.startMin}–${drag.b.startMin + drag.b.durMin}`;
+    drag.el.querySelector(".l1").textContent = l1Txt(s, drag.b, drag.label);
     const delta = drag.b.durMin - drag.dur;
     for(const f of drag.followers || []){
       f.b.startMin = Math.max(0, f.start + delta);
       if(f.el){ f.el.style.top = f.b.startMin * PPM + "px";
-        const l1 = f.el.querySelector(".l1"); l1.textContent = `${l1.textContent.split(":")[0]}: ${f.b.durMin} min · ${f.b.startMin}–${f.b.startMin + f.b.durMin}`; }
+        const l1 = f.el.querySelector(".l1"); l1.textContent = l1Txt(s, f.b, l1.textContent.split(":")[0]); }
     }
   } else {
     drag.b.startMin = Math.max(0, drag.start + step);
     drag.el.style.top = drag.b.startMin * PPM + "px";
-    const l1 = drag.el.querySelector(".l1"); l1.textContent = `${l1.textContent.split(":")[0]}: ${drag.b.durMin} min · ${drag.b.startMin}–${drag.b.startMin + drag.b.durMin}`;
+    const l1 = drag.el.querySelector(".l1"); l1.textContent = l1Txt(s, drag.b, l1.textContent.split(":")[0]);
     if(drag.b.trackId !== "all"){
       drag.el.style.visibility = "hidden";
       const under = document.elementFromPoint(e.clientX, e.clientY)?.closest(".track");
@@ -593,7 +714,18 @@ $("#scroll").addEventListener("pointercancel", e => {
   const d = drag; endDrag();
   if(d.moved){ const s = sess(); if(s){ s.blocks = JSON.parse(d.snap); render(); } }
 });
-$("#scroll").addEventListener("keydown", e => { const el = e.target.closest(".blk"); if(el && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); showBlock(el.dataset.blk); } });
+// Tangentbord på en övning i passet: Enter öppnar, Delete tar bort, Alt+pil upp/ner flyttar fem minuter.
+function removeBlock(id){ const s = sess(); if(!s) return; pushUndo(s); s.blocks = s.blocks.filter(x => x.id !== id); save(); render(); toast("Övningen är borttagen", {label:"Ångra", fn:undo}); }
+$("#scroll").addEventListener("keydown", e => {
+  const el = e.target.closest(".blk"); if(!el) return;
+  if(e.key === "Enter" || e.key === " "){ e.preventDefault(); showBlock(el.dataset.blk); }
+  else if(e.key === "Delete" || e.key === "Backspace"){ e.preventDefault(); removeBlock(el.dataset.blk); }
+  else if(e.altKey && (e.key === "ArrowUp" || e.key === "ArrowDown")){
+    e.preventDefault(); const s = sess(), b = s.blocks.find(x => x.id === el.dataset.blk); if(!b) return;
+    const to = Math.max(0, b.startMin + (e.key === "ArrowUp" ? -SNAP : SNAP)); if(to === b.startMin) return;
+    pushUndo(s); b.startMin = to; save(); render(); const n = document.querySelector(`[data-blk="${b.id}"]`); if(n) n.focus();
+  }
+});
 
 /* ---------- exercise dialog ---------- */
 /* ---------- planbilder (ritas i Playbook, sparas som data: handbollssviten/diagram@1) ----------
@@ -670,7 +802,7 @@ function bindDg(d, e, again){
     const act = b.dataset.dg, list = diagramList(e), g = list.find(x => x.id === b.dataset.id);
     if(act === "add") openDiagramEditor(e, null, again);
     else if(act === "edit" && g) openDiagramEditor(e, g, again);
-    else if(act === "del" && g && confirm("Ta bort planbilden?")){ list.splice(list.indexOf(g), 1); save(); again(); }
+    else if(act === "del" && g) ask({title:"Ta bort planbilden?", text:`${g.caption ? "”" + g.caption + "”" : "Planbilden"} tas bort från övningen. Det går inte att ångra.`, ok:"Ta bort", danger:true}).then(y => { if(y){ list.splice(list.indexOf(g), 1); save(); again(); } });
   });
 }
 // Öppnar Playbook i en iframe (?embed=1) och tar emot ritningen med postMessage. Bara samma adress släpps igenom.
@@ -688,9 +820,9 @@ function openDiagramEditor(e, g, done){
       fr.contentWindow.postMessage({version:1, type:"svit:load", theme:S.theme === "light" ? "light" : "dark", title:`${e.code} ${e.name}`, diagram:g ? g.diagram : null}, location.origin);
     } else if(m.type === "svit:diagram"){
       const dg = cleanDiagram(m.diagram); if(!dg) return;
-      if(g){ g.diagram = dg; }
-      else { const cap = prompt("Bildtext (kan lämnas tom)", ""); diagramList(e).push({id:rid("dgm"), caption:(cap || "").trim().slice(0, 120), diagram:dg}); }
-      save(); d.close(); done();
+      if(g){ g.diagram = dg; save(); d.close(); done(); }
+      else { const item = {id:rid("dgm"), caption:"", diagram:dg}; diagramList(e).push(item); save(); d.close(); done();
+        ask({title:"Bildtext", label:"Bildtext till planbilden (kan lämnas tom)", input:"", ok:"Spara", cancel:"Hoppa över"}).then(cap => { if(cap && cap.trim()){ item.caption = cap.trim().slice(0, 120); save(); done(); } }); }
     } else if(m.type === "svit:cancel"){ d.close(); }
   };
   const t = setTimeout(() => { if(!ready){ const el = $("#dgMsg"); if(el){ el.innerHTML = `Kunde inte öppna ritverktyget. Kontrollera uppkopplingen.<br><br><button class="btn" id="dgClose">Stäng</button>`; $("#dgClose").onclick = () => d.close(); } } }, 8000);
@@ -714,18 +846,23 @@ function exBody(e){
     ${e.think?.length ? `<div class="lbl">Tänk på</div><ul>${e.think.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
     ${sec("Lättare", e.easier)}${sec("Svårare", e.harder)}${sec("Ledaren tittar efter", e.watch)}${sec("Målvakten", e.goalkeeper)}`;
 }
-function showExercise(id){
+function showExercise(id, canAdd){
   const e = exById(id); if(!e) return;
+  canAdd = !!canAdd && !!sess() && !$("#planView").hidden;
+  const multi = canAdd && sess().tracks.length > 1;
   const d = $("#dlgEx");
   d.innerHTML = `<div class="dlg-h" style="border-left:5px solid ${color(e.group)}"><div><div class="hint">${esc(e.code)} · ${esc(e.source === "lugi" ? "Egna – från våra pass" : (GROUPS[e.group]||GROUPS.EG).n)}${e.age ? " · " + esc(e.age) : ""}</div><h3>${esc(e.name)}</h3></div></div>
     <div class="dlg-b">${exBody(e)}</div>
-    <div class="dlg-f">${e.group === "EG" && e.source !== "lugi" ? `<button class="btn" id="editOwn">Redigera övningen</button><button class="btn danger" id="delOwn">Ta bort ur banken</button>` : ""}<span class="spacer"></span><button class="btn primary" id="closeEx">Stäng</button></div>`;
-  if(!d.open) d.showModal();
-  bindDg(d, e, () => showExercise(id));
+    <div class="dlg-f">${e.group === "EG" && e.source !== "lugi" ? `<button class="btn" id="editOwn">Redigera övningen</button><button class="btn danger" id="delOwn">Ta bort ur banken</button>` : ""}<span class="spacer"></span>${canAdd ? `<button class="btn" id="closeEx">Stäng</button>${multi ? `<button class="btn" id="addAll">Lägg i alla spår</button>` : ""}<button class="btn primary" id="addEx">Lägg till i passet</button>` : `<button class="btn primary" id="closeEx">Stäng</button>`}</div>`;
+  const wasOpen = d.open; openDlg(d); if(!wasOpen) $(canAdd ? "#addEx" : "#closeEx").focus();
+  bindDg(d, e, () => showExercise(id, canAdd));
   $("#closeEx").onclick = () => d.close();
+  if(canAdd){ $("#addEx").onclick = () => { d.close(); addToFirstTrack(id); }; if(multi) $("#addAll").onclick = () => { d.close(); addToFirstTrack(id, true); }; }
   if(e.group === "EG" && e.source !== "lugi"){
     $("#editOwn").onclick = () => { d.close(); openNewEx(e); };
-    $("#delOwn").onclick = () => { if(confirm(`Ta bort ${e.name} ur banken?`)){ S.own = S.own.filter(x => x.id !== e.id); S.sessions.forEach(s => s.blocks = s.blocks.filter(b => b.exerciseId !== e.id)); save(); d.close(); renderBank(); render(); } };
+    $("#delOwn").onclick = () => { const n = S.sessions.filter(s => s.blocks.some(b => b.exerciseId === e.id)).length;
+      ask({title:`Ta bort ${e.name}?`, text:`Övningen tas bort ur banken${n ? ` och ur ${n} pass där den ligger` : ""}${exDiagrams(e).length ? ", med sina planbilder" : ""}. Det går inte att ångra.`, ok:"Ta bort ur banken", danger:true})
+        .then(y => { if(!y) return; S.own = S.own.filter(x => x.id !== e.id); S.sessions.forEach(s => s.blocks = s.blocks.filter(b => b.exerciseId !== e.id)); undoStack.length = 0; save(); d.close(); renderBank(); render(); toast(`${e.name} är borttagen ur banken`); }); };
   }
 }
 function showBlock(blkId){
@@ -735,7 +872,7 @@ function showBlock(blkId){
     d.innerHTML = `<div class="dlg-h" style="border-left:5px solid ${color(e.group)}"><div><div class="hint">${esc(e.code)} · ${esc((GROUPS[e.group]||GROUPS.EG).n)}${e.age ? " · " + esc(e.age) : ""}</div>
       <h3>Övning ${nums[b.id] || ""}: ${esc(e.name)}</h3>
       <div class="durctl"><button id="dm" aria-label="Fem minuter kortare">−</button><b>${b.durMin} min</b><button id="dp" aria-label="Fem minuter längre">+</button>
-      <span class="hint">${b.startMin}–${b.startMin + b.durMin} min</span></div></div></div>
+      <span class="hint">${rangeTxt(s, b)}${startOf(s) == null ? " min" : ""}</span></div></div></div>
       <div class="dlg-b">${exBody(e)}</div>
       <div class="dlg-f"><label class="check"><input type="checkbox" id="allChk" ${b.trackId === "all" ? "checked" : ""}> Gäller alla spår</label>
       <span class="spacer"></span><button class="btn danger" id="rmBlk">Ta bort från passet</button><button class="btn primary" id="closeEx">Klar</button></div>`;
@@ -744,24 +881,43 @@ function showBlock(blkId){
     $("#dm").onclick = () => { if(b.durMin > SNAP){ pushUndo(s); ripple(-SNAP); b.durMin -= SNAP; } save(); draw(); render(); };
     $("#dp").onclick = () => { pushUndo(s); ripple(SNAP); b.durMin += SNAP; save(); draw(); render(); };
     $("#allChk").onchange = ev => { pushUndo(s); b.trackId = ev.target.checked ? "all" : targetTrack(s, e).id; save(); render(); };
-    $("#rmBlk").onclick = () => { pushUndo(s); s.blocks = s.blocks.filter(x => x.id !== b.id); save(); d.close(); render(); toast("Övningen är borttagen – Ångra lägger tillbaka den"); };
+    $("#rmBlk").onclick = () => { d.close(); removeBlock(b.id); };
     $("#closeEx").onclick = () => d.close();
     bindDg(d, e, draw);
   };
-  draw(); d.showModal();
+  draw(); openDlg(d); $("#closeEx").focus();
 }
 
 /* ---------- new / edit session ---------- */
 $("#newSess").onclick = () => openSessDialog(null);
+$("#nextBtn").onclick = planNext;
+// Grupp och dag hämtas ur säsongens träningsdagar. Ett värde som redan står på passet finns alltid kvar i listan.
+function venueOptions(cur){
+  const se = season(), out = [];
+  for(const d of (se ? se.days : [])){ const n = `${d.venue} ${WD[d.weekday]}`; if(!out.includes(n)) out.push(n); }
+  if(cur && cur !== "Annat" && !out.includes(cur)) out.unshift(cur);
+  out.push("Annat"); return out;
+}
+// Menyns huvudknapp: öppnar nästa träning i säsongen som inte har några övningar än.
+function planNext(){
+  const se = season();
+  if(!se){ S.view = "over"; save(); show(); toast("Starta en säsong först, så läggs träningarna ut."); return; }
+  const today = iso(new Date()), occ = occurrences(se).filter(o => o.date >= today);
+  const o = occ.find(o => { const s = sessFor(o); return !s || !s.blocks.length; });
+  if(!o){ toast(occ.length ? "Alla kommande träningar är planerade." : "Säsongen har inga träningar kvar."); return; }
+  openOccurrence(o);
+}
 function openSessDialog(s){
   const d = $("#dlgSess"), edit = !!s;
-  const v = s || {name:"", date:new Date().toISOString().slice(0,10), venue:"Victoria tis", lengthMin:90, levelSplit:false, doubleCourt:false, tracks:[]};
+  const vopts = venueOptions(s && s.venue);
+  const v = s || {name:"", date:new Date().toISOString().slice(0,10), venue:vopts[0], time:"", lengthMin:90, levelSplit:false, doubleCourt:false, tracks:[]};
   const levels = v.levelSplit ? fieldTracks(v).map(t => t.name) : ["Nivå 1–2","Nivå 2–3"];
   d.innerHTML = `<div class="dlg-h"><h3>${edit ? "Ändra passet" : "Nytt pass"}</h3></div>
    <div class="dlg-b form">
-    <label for="fName">Namn</label><input id="fName" value="${esc(v.name)}" placeholder="Till exempel Tuna ons – nr 4">
+    <label for="fName">Namn</label><input id="fName" value="${esc(v.name)}" placeholder="Till exempel Extraträning eller Cup">
     <div class="row"><div><label for="fDate">Datum</label><input id="fDate" type="date" value="${esc(v.date)}"></div>
-    <div><label for="fVenue">Grupp och dag</label><select id="fVenue">${["Victoria tis","Tuna ons","Hedda lör","Annat"].map(x => `<option ${x === v.venue ? "selected" : ""}>${x}</option>`).join("")}</select></div>
+    <div><label for="fVenue">Grupp och dag</label><select id="fVenue">${vopts.map(x => `<option ${x === v.venue ? "selected" : ""}>${esc(x)}</option>`).join("")}</select></div></div>
+    <div class="row"><div><label for="fTime">Starttid (kan lämnas tom)</label><input id="fTime" type="time" value="${esc(startOf(v) != null ? clk(v, 0) : "")}"></div>
     <div><label for="fLen">Längd i minuter</label><input id="fLen" type="number" min="15" step="5" value="${v.lengthMin}"></div></div>
     <label class="check"><input type="checkbox" id="fLvl" ${v.levelSplit ? "checked" : ""}> Nivåindela gruppen</label>
     <div id="lvlBox" ${v.levelSplit ? "" : "hidden"}><label for="fLvlN">Nivåer – en per rad</label><textarea id="fLvlN">${esc(levels.join("\n"))}</textarea></div>
@@ -769,8 +925,9 @@ function openSessDialog(s){
     <label class="check"><input type="checkbox" id="fGk" ${gkTrack(v) ? "checked" : ""}> Målvaktsspår – ett eget spår med övningar för målvakterna</label>
     ${edit ? `<p class="hint">Övningar som ligger i spår som tas bort flyttas till det första spåret.</p>` : ""}
    </div>
-   <div class="dlg-f"><span class="spacer"></span><button class="btn" id="cSess">Avbryt</button><button class="btn primary" id="okSess">${edit ? "Spara" : "Skapa passet"}</button></div>`;
-  d.showModal();
+   <div class="dlg-f">${edit ? `<button class="btn danger" id="delSess">Ta bort passet</button>` : ""}<span class="spacer"></span><button class="btn" id="cSess">Avbryt</button><button class="btn primary" id="okSess">${edit ? "Spara" : "Skapa passet"}</button></div>`;
+  openDlg(d);
+  if(edit) $("#delSess").onclick = () => { d.close(); removeSession(s); };
   $("#fLvl").onchange = ev => $("#lvlBox").hidden = !ev.target.checked;
   $("#cSess").onclick = () => d.close();
   $("#okSess").onclick = () => {
@@ -781,7 +938,10 @@ function openSessDialog(s){
     const tracks = names.map((n,i) => ({id: old[i]?.id || rid("trk"), name:n, court: dbl ? "AB"[i % 2] : "A", groupId: old[i]?.groupId || null}));
     if($("#fGk").checked){ const og = s && gkTrack(s); tracks.push({id: og?.id || rid("trk"), name:"Målvakter", court:"G", kind:"gk", groupId:null}); }
     const obj = s || {id:rid("ses"), blocks:[]};
-    Object.assign(obj, {name: $("#fName").value.trim() || `${$("#fVenue").value} – nytt pass`, date:$("#fDate").value, venue:$("#fVenue").value,
+    if(s) undoStack.length = 0;   // spåren kan ha ändrats, äldre ångra-steg passar inte längre
+    const len = +$("#fLen").value; if(!(len >= 15)){ fieldErr($("#fLen"), "Skriv passets längd i minuter, minst 15."); return; }
+    const tm = $("#fTime").value; if(tm) obj.time = tm; else if("time" in obj) obj.time = "";
+    Object.assign(obj, {name: $("#fName").value.trim() || `${$("#fVenue").value === "Annat" ? "Löst pass" : $("#fVenue").value} – nytt pass`, date:$("#fDate").value, venue:$("#fVenue").value,
       lengthMin: Math.max(15, +$("#fLen").value || 90), levelSplit:lvl, doubleCourt:dbl, tracks});
     const ids = new Set(tracks.map(t => t.id));
     obj.blocks.forEach(b => { if(b.trackId !== "all" && !ids.has(b.trackId)) b.trackId = tracks[0].id; });
@@ -808,10 +968,10 @@ function openNewEx(e){
     <label class="check"><input type="checkbox" id="nIsGk" ${v.gk ? "checked" : ""}> Målvaktsövning – läggs i målvaktsspåret</label>
    </div>
    <div class="dlg-f"><span class="spacer"></span><button class="btn" id="cNew">Avbryt</button><button class="btn primary" id="okNew">${e ? "Spara" : "Lägg till i banken"}</button></div>`;
-  d.showModal();
+  openDlg(d);
   $("#cNew").onclick = () => d.close();
   $("#okNew").onclick = () => {
-    const name = $("#nName").value.trim(); if(!name){ $("#nName").focus(); return; }
+    const name = $("#nName").value.trim(); if(!name){ fieldErr($("#nName"), "Skriv ett namn på övningen."); return; }
     const lines = id => $(id).value.split("\n").map(x => x.trim()).filter(Boolean);
     const n = e || {id:rid("ex_eg"), code:"EG" + (S.own.reduce((m,x) => Math.max(m, +x.code.slice(2) || 0), 0) + 1), group:"EG", source:"egen"};
     Object.assign(n, {name, age:$("#nAge").value.trim(), defaultMin:+$("#nMin").value || 10, steps:lines("#nSteps"), trains:$("#nTrains").value.trim(),
@@ -827,9 +987,13 @@ function download(name, obj){
   a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2)], {type:"application/json"}));
   a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
-$("#exportBtn").onclick = () => download(`practiceplanner_${new Date().toISOString().slice(0,10)}.json`,
-  {schema:"handbollssviten/planner@1", app:"PracticePlanner", exportedAt:new Date().toISOString(), exercises:S.own, sessions:S.sessions, groups:S.groups, extraDiagrams:S.extraDiagrams || {},
+$("#exportBtn").onclick = () => {
+  const name = `practiceplanner_${new Date().toISOString().slice(0,10)}.json`;
+  download(name, {schema:"handbollssviten/planner@1", app:"PracticePlanner", exportedAt:new Date().toISOString(), exercises:S.own, sessions:S.sessions, groups:S.groups, extraDiagrams:S.extraDiagrams || {},
    seasons:S.seasons || [], season:S.season || null});   // seasons och season: valfria fält (från 2.7), saknas i äldre filer
+  try{ localStorage.setItem(BKEY, String(Date.now())); }catch(e){}
+  renderBackupInfo(); toast(`Backupen är sparad som ${name}`);
+};
 let importMode = "all";
 $("#importBtn").onclick = () => { importMode = "all"; $("#fileIn").click(); };
 $("#impGroups").onclick = () => { importMode = "groups"; $("#fileIn").click(); };
@@ -852,7 +1016,7 @@ $("#fileIn").onchange = async ev => {
       const i = S.seasons.findIndex(x => x.id === se.id);
       if(i < 0){ S.seasons.push(se); seaNew++; }
       else if(JSON.stringify(cleanSeason(S.seasons[i])) === JSON.stringify(se)) continue;
-      else if(confirm(`Säsongen ${S.seasons[i].name} finns redan här och skiljer sig från den i filen (dagar, datum eller uppehåll).\n\nOK = använd filens säsong.\nAvbryt = behåll den som finns här.`)){ S.seasons[i] = se; seaRepl++; }
+      else if(await ask({title:`Säsongen ${S.seasons[i].name} finns redan`, text:"Den som finns här skiljer sig från den i filen (dagar, datum eller uppehåll). Passen påverkas inte.", ok:"Använd filens säsong", cancel:"Behåll den som finns här"})){ S.seasons[i] = se; seaRepl++; }
       else seaKept++;
     }
     if(!S.seasons.some(x => x.id === S.season)) S.season = S.seasons.some(x => x.id === d.season) ? d.season : (S.seasons[0] ? S.seasons[0].id : S.season);
@@ -894,12 +1058,12 @@ $("#printBtn").onclick = () => { buildPrint(); window.print(); };
 function buildPrint(){
   const s = sess(); if(!s) return;
   const nums = numberMap(s);
-  let h = `<h1>${esc(s.name)}</h1><div>${esc([s.venue, s.date, s.lengthMin + " min"].filter(Boolean).join(", "))}</div>`;
+  let h = `<h1>${esc(s.name)}</h1><div>${esc([s.venue, s.date, startOf(s) != null ? "kl. " + clk(s, 0) : "", s.lengthMin + " min"].filter(Boolean).join(", "))}</div>`;
   const all = s.blocks.filter(b => b.trackId === "all").sort((a,b) => a.startMin - b.startMin);
   const part = (title, list) => {
     if(!list.length) return "";
     return `<h2>${esc(title)}</h2>` + list.map(b => { const e = exById(b.exerciseId) || {code:"?",name:"?"};
-      return `<div class="pb"><b>Övning ${nums[b.id]}: ${b.durMin} min (${b.startMin}–${b.startMin + b.durMin})</b> – ${esc(e.name)} <i>${esc(e.code)}</i>
+      return `<div class="pb"><b>Övning ${nums[b.id]}: ${b.durMin} min (${rangeTxt(s, b)})</b> – ${esc(e.name)} <i>${esc(e.code)}</i>
         ${e.steps?.length ? `<ol>${e.steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}${e.goalkeeper ? `<div><b>Målvakten:</b> ${esc(e.goalkeeper)}</div>` : ""}</div>`; }).join("");
   };
   h += part("Alla", all);
@@ -948,20 +1112,19 @@ function status(s){
   if(u >= s.lengthMin) return {c:"var(--green)", t:`Planerad, ${u} min`};
   return {c:"var(--yellow)", t:`Påbörjad, ${u} av ${s.lengthMin} min`};
 }
+let showPastWeeks = false;
 function renderOverview(){
   const el = $("#overView"), se = season();
   if(!se || S.editSeason){ renderSetup(se && S.editSeason ? se : null); return; }
   const occ = occurrences(se), today = iso(new Date());
   const planned = occ.filter(o => { const s = sessFor(o); return s && s.blocks.length; }).length;
   const left = occ.filter(o => o.date >= today).length;
+  const plannedLeft = occ.filter(o => { const s = sessFor(o); return o.date >= today && s && s.blocks.length; }).length;
   const opts = S.seasons.map(x => `<option value="${x.id}" ${x.id === se.id ? "selected" : ""}>${esc(x.name)}</option>`).join("");
   let html = `<div class="ohead"><h1>Säsong ${esc(se.name)}</h1><select id="seaSel" aria-label="Välj säsong">${opts}</select>
     <button class="btn" id="editSea">Ändra säsongen</button><button class="btn" id="newSea">Ny säsong</button></div>
     <p class="lead">${esc(se.days.map(d => `${WDL[d.weekday]} ${d.venue}${d.time ? " " + d.time : ""}`).join(", "))}. Klicka på en träning för att planera den.</p>
-    <div class="stats"><div class="stat"><b>${occ.length}</b><span>träningar i säsongen</span></div>
-    <div class="stat" style="--c:var(--green)"><b>${planned}</b><span>planerade</span></div>
-    <div class="stat" style="--c:var(--yellow)"><b>${occ.length - planned}</b><span>kvar att planera</span></div>
-    <div class="stat"><b>${left}</b><span>träningar kvar från idag</span></div></div>
+    <p class="sumline"><b>${plannedLeft} av ${left}</b> kommande träningar planerade${occ.length - left ? ` · ${occ.length - left} genomförda` : ""}</p>
     ${(() => { const nx = occ.filter(o => o.date >= today).slice(0, 3); if(!nx.length) return "";
       return `<div class="lbl" style="font-size:13px">Nästa träningar</div><div class="days next">` + nx.map(o => { const st = status(sessFor(o));
         return `<button class="day big" style="--st:${st.c}" data-date="${o.date}" data-day="${o.day.id}"><div class="d1">${esc(o.day.venue)} ${WD[o.day.weekday]} – nr ${o.nr}</div>
@@ -970,14 +1133,17 @@ function renderOverview(){
   const weeks = [];
   for(const o of occ){ const k = o.dt.getUTCFullYear() + "-" + o.week; let w = weeks.find(x => x.k === k); if(!w){ w = {k, week:o.week, items:[]}; weeks.push(w); } w.items.push(o); }
   const curWeek = isoWeek(pd(today));
-  for(const w of weeks){
+  // Listan börjar vid aktuell vecka. Veckor där alla träningar har passerat ligger bakom en knapp ovanför.
+  const nPast = weeks.findIndex(w => w.items.some(o => o.date >= today)), hidePast = nPast > 0 && !showPastWeeks;
+  if(nPast > 0) html += `<div class="pastbar"><button class="btn" id="pastBtn" aria-expanded="${!hidePast}">${hidePast ? `Visa tidigare veckor (${nPast})` : "Dölj tidigare veckor"}</button></div>`;
+  for(const w of (hidePast ? weeks.slice(nPast) : weeks)){
     const f = w.items[0].dt, now = w.items.some(o => isoWeek(pd(o.date)) === curWeek && o.dt.getUTCFullYear() === new Date().getFullYear());
     html += `<div class="week ${now ? "now" : ""}"><div class="wk">Vecka ${w.week}<small>${f.getUTCDate()} ${MON[f.getUTCMonth()]}</small></div><div class="days cols" style="--n:${se.days.length}">` +
       w.items.map(o => { const s = sessFor(o), st = status(s), col = Math.max(0, se.days.findIndex(d => d.id === o.day.id)) + 1;
         return `<button class="day ${o.date < today ? "past" : ""}" style="--st:${st.c};--col:${col}" data-date="${o.date}" data-day="${o.day.id}">
           <div class="d1">${esc(o.day.venue)} ${WD[o.day.weekday]} – nr ${o.nr}</div>
           <div class="d2">${WDL[o.dt.getUTCDay()]} ${o.dt.getUTCDate()} ${MON[o.dt.getUTCMonth()]}${o.day.time ? ", " + o.day.time : ""}</div>
-          <div class="d3">${esc(st.t)}</div></button>`; }).join("") +
+          <div class="d3">${o.date < today ? "Genomförd · " : ""}${esc(st.t)}</div></button>`; }).join("") +
       `</div></div>`;
   }
   if(!occ.length) html += `<div class="empty">Inga träningar i perioden. Kontrollera datumen och träningsdagarna under <b>Ändra säsongen</b>.</div>`;
@@ -985,12 +1151,13 @@ function renderOverview(){
   $("#seaSel").onchange = e => { S.season = e.target.value; save(); renderOverview(); };
   $("#editSea").onclick = () => { S.editSeason = true; renderOverview(); };
   $("#newSea").onclick = () => { S.editSeason = "new"; renderSetup(null); };
+  if($("#pastBtn")) $("#pastBtn").onclick = () => { showPastWeeks = !showPastWeeks; renderOverview(); $("#pastBtn").focus(); };
   el.querySelectorAll(".day").forEach(b => b.onclick = () => openOccurrence(occ.find(o => o.date === b.dataset.date && o.day.id === b.dataset.day)));
 }
 function dayRowHTML(d){
   return `<div class="dayrow" data-id="${d.id}">
     <div><label>Veckodag</label><select class="wd">${WDL.map((n,i) => `<option value="${i}" ${i === d.weekday ? "selected" : ""}>${n}</option>`).join("")}</select></div>
-    <div><label>Plats</label><input type="text" class="vn" value="${esc(d.venue)}" placeholder="Victoria"></div>
+    <div><label>Plats</label><input type="text" class="vn" value="${esc(d.venue)}" placeholder="Hallens namn"></div>
     <div><label>Tid</label><input type="time" class="tm" value="${esc(d.time)}"></div>
     <div><label>Minuter</label><input type="number" class="ln" min="15" step="5" value="${d.lengthMin}"></div>
     <button class="btn danger rm" title="Ta bort dagen">Ta bort</button>
@@ -1003,9 +1170,7 @@ function renderSetup(se){
   const el = $("#overView"), y = new Date().getFullYear(), m = new Date().getMonth();
   const sy = m >= 6 ? y : y - 1;
   const v = se || {id:"ssn_" + sy + "_" + String(sy + 1).slice(2), name:`${sy}/${String(sy + 1).slice(2)}`, start:`${sy}-08-15`, end:`${sy + 1}-04-30`,
-    days:[{id:rid("day"),weekday:2,venue:"Victoria",time:"17:30",lengthMin:90,levelSplit:true,levels:["Nivå 1–2","Nivå 2–3"],doubleCourt:true},
-          {id:rid("day"),weekday:3,venue:"Tuna",time:"17:30",lengthMin:90,levelSplit:false,levels:["Nivå 1–2","Nivå 2–3"],doubleCourt:false},
-          {id:rid("day"),weekday:6,venue:"Hedda",time:"11:00",lengthMin:90,levelSplit:false,levels:["Nivå 1–2","Nivå 2–3"],doubleCourt:false}],
+    days:[{id:rid("day"),weekday:2,venue:"",time:"17:30",lengthMin:90,levelSplit:false,levels:["Nivå 1–2","Nivå 2–3"],doubleCourt:false}],
     breaks:[{from:`${sy}-12-21`,to:`${sy + 1}-01-06`,name:"Jul och nyår"}]};
   const first = !(S.seasons || []).length;
   el.innerHTML = `<div class="setup"><h1>${se ? "Ändra säsongen" : first ? "Välkommen – starta en säsong" : "Ny säsong"}</h1>
@@ -1052,6 +1217,7 @@ $("#goPlan").onclick = () => { S.view = "plan"; save(); show(); };
 $("#themeBtn").onclick = () => { S.theme = S.theme === "light" ? "dark" : "light"; save(); applyTheme(); };
 applyTheme();
 $("#appVersion").textContent = "v" + APP_VERSION;
+renderBackupInfo();
 
 renderChips(); show();
 </script>
